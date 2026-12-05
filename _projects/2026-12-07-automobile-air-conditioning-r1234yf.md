@@ -1,180 +1,198 @@
 ---
 layout: project
-title: Automobile Air-Conditioning System
-description: MAE 2210 project. R-134a baseline and conversion to R-1234yf
+title: Automobile Air-Conditioning System — R-134a to R-1234yf Conversion
+description: Swapping a car air conditioner from R-134a to R-1234yf at the same 6.50 kW of cooling — operating pressures, cycle states, performance, and what the hardware change means.
 technologies:
   - Thermodynamics
-  - Vapor-compression refrigeration
-  - Property tables
+  - Refrigeration
+  - R-1234yf
 featured: true
-image: /assets/images/r1234yf-ac-cycle.svg
-imagealt: "Block diagram of a vapor-compression refrigeration cycle. Compressor, condenser, expansion valve and evaporator are connected in a loop through states 1 to 4, with R-1234yf results listed underneath."
+image: /assets/images/r1234yf-ph-diagram.svg
+imagealt: "Pressure–enthalpy diagram for R-1234yf showing the saturation dome and the vapor-compression cycle through states 1, 2s, 2, 3, and 4"
 permalink: /projects/automobile-air-conditioning-r1234yf/
 ---
 
-## Objective
+## The conversion in brief
 
-An automobile air-conditioning system is being converted from R-134a to R-1234yf. The converted
-system has to provide the same 6.50 kW of cooling at the same evaporator temperature of 5 °C.
-I started from the R-134a baseline, then used the supplied R-1234yf property tables to work
-out the operating pressures, the refrigerant state properties, and the performance of the
-converted system, and compared the two refrigerants.
+A car air-conditioning system that runs on R-134a today is being reworked to run on
+R-1234yf, a refrigerant with a much lower global warming potential. Nothing about the job
+changes: the system still has to deliver 6.50 kW of cooling, and the evaporator still sits
+at 5 °C. What changes is what the refrigerant can do per kilogram — and that turns out to
+matter more than the pressures.
 
-## Assumptions
+The headline is a split one. The operating pressures barely move: the evaporator lands at
+3.73 bar and the condenser at 13.02 bar, against 3.626 and 13.189 bar for R-134a. But
+R-1234yf picks up only 96.67 kJ/kg in the evaporator, against 129.20 kJ/kg for R-134a, so
+the loop has to circulate 33.7% more refrigerant to deliver the same cooling. The
+compressor draws 10.6% more power, the COP falls 9.6% to 3.28, and the compressor needs
+roughly 15% more displacement. Same duty, same temperatures — not a drop-in swap.
 
-- Steady-state operation.
-- No pressure losses in the evaporator, condenser or lines.
-- Saturated vapor enters the compressor.
-- Saturated liquid leaves the condenser.
-- The expansion valve is isenthalpic: h<sub>4</sub> = h<sub>3</sub>.
-- Compressor isentropic efficiency is 0.75.
-- Kinetic and potential energy changes are negligible.
+## The system
 
-## Design requirements
+The loop is the standard four-part vapor-compression cycle, with the refrigerant travelling
+1 → 2 → 3 → 4 → 1:
 
-| Parameter | Value |
+| Component | Process | Notes |
+|---|---|---|
+| Evaporator | 4 → 1 | Takes in heat, Q̇<sub>e</sub> = 6.50 kW |
+| Compressor | 1 → 2 | Work in, η<sub>c</sub> = 0.75 |
+| Condenser | 2 → 3 | Rejects heat, Q̇<sub>c</sub> = 8.48 kW |
+| Expansion valve | 3 → 4 | Throttling, h<sub>4</sub> = h<sub>3</sub> |
+
+The calculations rest on a handful of simplifications:
+
+- The cycle runs at steady state.
+- Pressure drops through the evaporator, condenser and connecting lines are neglected.
+- The compressor takes in saturated vapor — no suction superheat.
+- The condenser discharges saturated liquid — no subcooling.
+- Throttling across the valve is isenthalpic, so h<sub>4</sub> = h<sub>3</sub>.
+- The compressor is 75% efficient, isentropically.
+- Changes in kinetic and potential energy are ignored.
+
+## Fixed requirements
+
+These are the same for both refrigerants, so any difference in the results comes from the
+refrigerant rather than the duty. In a real car the condensing temperature would drift with
+the weather and the airflow; pinning it at 50 °C here keeps the comparison clean.
+
+| What stays the same | Value |
 |---|---|
-| Cooling capacity, Q̇<sub>e</sub> | 6.50 kW |
-| Evaporator temperature, T<sub>e</sub> | 5 °C |
-| Condenser temperature, T<sub>c</sub> | 50 °C |
-| Compressor inlet superheat | 0 K |
-| Condenser outlet subcooling | 0 K |
-| Compressor efficiency, η<sub>c</sub> | 0.75 |
+| Evaporator temperature | 5 °C |
+| Condenser temperature | 50 °C |
+| Cooling duty | 6.50 kW |
+| Compressor efficiency | 0.75 |
+| Superheat at compressor inlet | 0 K |
+| Subcooling at condenser outlet | 0 K |
 | Expansion valve | Isenthalpic |
 
-## 1. R-1234yf pressure calculations {#item-1}
+## Operating pressures
 
-Both 5 °C and 50 °C appear as rows in the R-1234yf saturated-temperature table, so the
-saturation pressures can be read off directly with no interpolation.
+Because 5 °C and 50 °C are both tabulated temperatures for R-1234yf, the saturation
+pressures are read off the table as-is — 3.73 bar at the evaporator end, 13.02 bar at the
+condenser end — with no interpolation in between.
 
-- Evaporator: P<sub>1</sub> = P<sub>4</sub> = P<sub>sat</sub>(5 °C) = **3.73 bar absolute**
-- Condenser: P<sub>2</sub> = P<sub>3</sub> = P<sub>sat</sub>(50 °C) = **13.02 bar absolute**
+- Evaporator pressure: P<sub>1</sub> = P<sub>4</sub> = **3.73 bar absolute**
+- Condenser pressure: P<sub>2</sub> = P<sub>3</sub> = **13.02 bar absolute**
 
-Compressor pressure ratio (absolute pressures):
+The pressure ratio follows from those two numbers:
 
 r<sub>p</sub> = P<sub>2</sub> / P<sub>1</sub> = (13.02 bar) / (3.73 bar) = **3.49**
 
-The R-134a baseline pressure ratio is 3.64, so the conversion lowers the pressure ratio.
+Against the R-134a baseline ratio of 3.64, that is a 4.1% drop — the evaporator pressure
+climbs a little while the condenser pressure falls a little.
 
-## 2. R-1234yf state table {#item-2}
+## Cycle states
 
-### Values read from the saturated-temperature table
+Everything below comes from two rows of the R-1234yf saturation-temperature table,
+rearranged so each property can be read across the two temperatures:
 
-| T (°C) | P (bar abs) | h<sub>f</sub> (kJ/kg) | h<sub>g</sub> (kJ/kg) | s<sub>f</sub> (kJ/(kg·K)) | s<sub>g</sub> (kJ/(kg·K)) | v<sub>g</sub> (m³/kg) |
-|---|---|---|---|---|---|---|
-| 5 | 3.73 | 206.51 | 366.52 | – | 1.5987 | 0.048235 |
-| 50 | 13.02 | 269.85 | 391.98 | 1.2312 | 1.6092 | – |
+| Property | At 5 °C | At 50 °C |
+|---|---|---|
+| h<sub>f</sub> (kJ/kg) | 206.51 | 269.85 |
+| h<sub>g</sub> (kJ/kg) | 366.52 | 391.98 |
+| s<sub>f</sub> (kJ/(kg·K)) | 1.0234 | 1.2312 |
+| s<sub>g</sub> (kJ/(kg·K)) | 1.5987 | 1.6092 |
+| v<sub>g</sub> (m³/kg) | 0.048235 | – |
 
-### State 1: saturated vapor at 5 °C
+### State 1 — saturated vapor, compressor inlet
 
-State 1 is saturated vapor at the evaporator temperature, so its properties are the
-saturated-vapor values at 5 °C:
+The compressor draws in saturated vapor at 5 °C, so state 1 simply takes the vapor values
+from the 5 °C column:
 
 h<sub>1</sub> = h<sub>g</sub> = 366.52 kJ/kg, s<sub>1</sub> = s<sub>g</sub> = 1.5987 kJ/(kg·K), v<sub>1</sub> = v<sub>g</sub> = 0.048235 m³/kg
 
-### State 3: saturated liquid at 50 °C
+### State 2 — actual compressor discharge
 
-State 3 is saturated liquid leaving the condenser, so its enthalpy is the saturated-liquid
-value at 50 °C:
+Compression is where the ideal and the real part company. Start with the isentropic
+outlet, state 2s: it leaves at 13.02 bar carrying the same entropy it entered with,
+s<sub>2s</sub> = s<sub>1</sub> = 1.5987 kJ/(kg·K). At 50 °C the saturated-vapor entropy is
+s<sub>g</sub> = 1.6092 kJ/(kg·K) — higher than s<sub>2s</sub> — so 2s is still a mixture
+under the dome, not a superheated vapor, and the saturation table is all that is needed.
+Its quality comes from the entropy balance:
+
+x<sub>2s</sub> = (s<sub>2s</sub> − s<sub>f</sub>) / (s<sub>g</sub> − s<sub>f</sub>) = (1.5987 − 1.2312) / (1.6092 − 1.2312) = 0.3675 / 0.3780 = **0.9722**
+
+and its enthalpy from that quality:
+
+h<sub>2s</sub> = h<sub>f</sub> + x<sub>2s</sub>(h<sub>g</sub> − h<sub>f</sub>) = 269.85 + 0.9722 × 122.13 = 269.85 + 118.73 = **388.58 kJ/kg**
+
+The real compressor is only 75% efficient, so the actual discharge enthalpy is higher:
+
+h<sub>2</sub> = h<sub>1</sub> + (h<sub>2s</sub> − h<sub>1</sub>) / η<sub>c</sub> = 366.52 + (388.58 − 366.52) / 0.75 = 366.52 + 22.06 / 0.75 = 366.52 + 29.41 = **395.93 kJ/kg**
+
+That is above h<sub>g</sub> = 391.98 kJ/kg at 13.02 bar, which puts state 2 just past the
+dome, as a slightly superheated vapor.
+
+### State 3 — saturated liquid, condenser outlet
+
+Leaving the condenser, the refrigerant is a saturated liquid at 50 °C, so h<sub>3</sub> is
+just h<sub>f</sub> at 50 °C:
 
 h<sub>3</sub> = h<sub>f</sub> = 269.85 kJ/kg
 
-### State 4: after the expansion valve
+### State 4 — after the expansion valve
+
+The valve throttles without exchanging heat or doing work, so enthalpy carries straight
+through:
 
 h<sub>4</sub> = h<sub>3</sub> = 269.85 kJ/kg
 
-State 4 is a two-phase mixture at 5 °C, so its quality comes from the saturated-liquid and
-saturated-vapor enthalpies at 5 °C:
+At 5 °C that enthalpy sits between h<sub>f</sub> and h<sub>g</sub>, so state 4 is a mixture,
+and its quality is:
 
-x<sub>4</sub> = (h<sub>4</sub> − h<sub>f</sub>) / (h<sub>g</sub> − h<sub>f</sub>)
+x<sub>4</sub> = (h<sub>4</sub> − h<sub>f</sub>) / (h<sub>g</sub> − h<sub>f</sub>) = (269.85 − 206.51) / (366.52 − 206.51) = 63.34 / 160.01 = **0.396**
 
-x<sub>4</sub> = (269.85 kJ/kg − 206.51 kJ/kg) / (366.52 kJ/kg − 206.51 kJ/kg)
+### State summary
 
-x<sub>4</sub> = (63.34 kJ/kg) / (160.01 kJ/kg) = **0.396**
+| State | Description | P (bar abs) | T (°C) | h (kJ/kg) | Other properties |
+|---|---|---|---|---|---|
+| 1 | Saturated vapor (compressor inlet) | 3.73 | 5 | 366.52 | s<sub>1</sub> = 1.5987 kJ/(kg·K), v<sub>1</sub> = 0.048235 m³/kg |
+| 2s | Isentropic outlet (two-phase) | 13.02 | 50 | 388.58 | s<sub>2s</sub> = 1.5987 kJ/(kg·K), x<sub>2s</sub> = 0.972 |
+| 2 | Actual outlet (superheated vapor) | 13.02 | > 50 | 395.93 | η<sub>c</sub> = 0.75 |
+| 3 | Saturated liquid (condenser outlet) | 13.02 | 50 | 269.85 | x<sub>3</sub> = 0 |
+| 4 | Two-phase mixture (valve outlet) | 3.73 | 5 | 269.85 | x<sub>4</sub> = 0.396 |
 
-### State 2s: isentropic compressor outlet
+The states are plotted on the pressure–enthalpy diagram at the top of this page: the
+saturation dome is drawn from the workbook temperature table, state 2s sits just inside
+the dome at 13.02 bar, and the actual discharge state 2 sits just outside it, in the
+superheated region.
 
-s<sub>2s</sub> = s<sub>1</sub> = 1.5987 kJ/(kg·K), P<sub>2s</sub> = P<sub>2</sub> = 13.02 bar absolute
+## Performance
 
-**Check the region:** to decide whether state 2s is superheated or two-phase, I compared
-s<sub>2s</sub> with s<sub>g</sub> at 50 °C. Since s<sub>2s</sub> = 1.5987 kJ/(kg·K) is below
-s<sub>g</sub> = 1.6092 kJ/(kg·K), state 2s falls **inside the saturation dome**, so its
-properties come from the saturation table and the superheated table is not needed.
+With the states fixed, the rest of the cycle follows from six short calculations, all at
+the same 6.50 kW duty:
 
-Step 1, find the quality from entropy:
+| Quantity | Formula | Result |
+|---|---|---|
+| Refrigeration effect | q<sub>e</sub> = h<sub>1</sub> − h<sub>4</sub> | 96.67 kJ/kg |
+| Mass flow rate | ṁ = Q̇<sub>e</sub> / q<sub>e</sub> | 0.06724 kg/s |
+| Compressor power | Ẇ<sub>c</sub> = ṁ (h<sub>2</sub> − h<sub>1</sub>) | 1.98 kW |
+| Cooling COP | COP<sub>R</sub> = Q̇<sub>e</sub> / Ẇ<sub>c</sub> | 3.28 |
+| Condenser heat rejection | Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>c</sub> | 8.48 kW |
+| Compressor inlet volume flow | V̇<sub>1</sub> = ṁ v<sub>1</sub> | 0.003243 m³/s = 11.68 m³/h |
 
-x<sub>2s</sub> = (s<sub>2s</sub> − s<sub>f</sub>) / (s<sub>g</sub> − s<sub>f</sub>)
+In numbers: q<sub>e</sub> = 366.52 − 269.85 = 96.67 kJ/kg; ṁ = 6.50 / 96.67 = 0.06724 kg/s;
+Ẇ<sub>c</sub> = 0.06724 × (395.93 − 366.52) = 0.06724 × 29.41 = 1.98 kW;
+COP<sub>R</sub> = 6.50 / 1.98 = 3.28; Q̇<sub>c</sub> = 6.50 + 1.98 = 8.48 kW;
+V̇<sub>1</sub> = 0.06724 × 0.048235 = 0.003243 m³/s, which is 11.68 m³/h.
 
-x<sub>2s</sub> = (1.5987 kJ/(kg·K) − 1.2312 kJ/(kg·K)) / (1.6092 kJ/(kg·K) − 1.2312 kJ/(kg·K))
+## R-134a vs R-1234yf
 
-x<sub>2s</sub> = (0.3675 kJ/(kg·K)) / (0.3780 kJ/(kg·K)) = **0.9722**
+Side by side, the two refrigerants tell a split story — the pressures barely shift, while
+the performance moves a lot.
 
-Step 2, use the quality to find the enthalpy:
-
-h<sub>2s</sub> = h<sub>f</sub> + x<sub>2s</sub>(h<sub>g</sub> − h<sub>f</sub>)
-
-h<sub>2s</sub> = 269.85 kJ/kg + 0.9722(391.98 kJ/kg − 269.85 kJ/kg)
-
-h<sub>2s</sub> = 269.85 kJ/kg + 0.9722(122.13 kJ/kg) = 269.85 kJ/kg + 118.73 kJ/kg = **388.58 kJ/kg**
-
-### State 2: actual compressor outlet
-
-The actual outlet enthalpy follows from the compressor efficiency:
-
-η<sub>c</sub> = (h<sub>2s</sub> − h<sub>1</sub>) / (h<sub>2</sub> − h<sub>1</sub>), so h<sub>2</sub> = h<sub>1</sub> + (h<sub>2s</sub> − h<sub>1</sub>) / η<sub>c</sub>
-
-h<sub>2</sub> = 366.52 kJ/kg + (388.58 kJ/kg − 366.52 kJ/kg) / 0.75
-
-h<sub>2</sub> = 366.52 kJ/kg + (22.06 kJ/kg) / 0.75 = 366.52 kJ/kg + 29.41 kJ/kg = **395.93 kJ/kg**
-
-Since h<sub>2</sub> = 395.93 kJ/kg is greater than h<sub>g</sub> = 391.98 kJ/kg at 13.02 bar,
-state 2 is **superheated vapor**.
-
-### R-1234yf state table
-
-| State | Phase description | P (bar abs) | T (°C) | h (kJ/kg) | s (kJ/(kg·K)) | v (m³/kg) |
-|---|---|---|---|---|---|---|
-| 1 | Saturated vapor, compressor inlet | 3.73 | 5 | 366.52 | 1.5987 | 0.048235 |
-| 2s | Two-phase mixture, x<sub>2s</sub> = 0.9722 (isentropic outlet) | 13.02 | 50 | 388.58 | 1.5987 | – |
-| 2 | Superheated vapor, actual compressor outlet | 13.02 | – | 395.93 | – | – |
-| 3 | Saturated liquid, condenser outlet | 13.02 | 50 | 269.85 | 1.2312 | – |
-| 4 | Two-phase mixture, x<sub>4</sub> = 0.396 (expansion-valve outlet) | 3.73 | 5 | 269.85 | – | – |
-
-## 3. R-1234yf performance calculations {#item-3}
-
-**Refrigeration effect**
-
-q<sub>e</sub> = h<sub>1</sub> − h<sub>4</sub> = 366.52 kJ/kg − 269.85 kJ/kg = **96.67 kJ/kg**
-
-**Mass flow rate**
-
-ṁ = Q̇<sub>e</sub> / q<sub>e</sub> = (6.50 kW) / (96.67 kJ/kg) = **0.06724 kg/s**
-
-**Compressor power**
-
-Ẇ<sub>c</sub> = ṁ(h<sub>2</sub> − h<sub>1</sub>) = (0.06724 kg/s)(395.93 kJ/kg − 366.52 kJ/kg) = (0.06724 kg/s)(29.41 kJ/kg) = **1.98 kW**
-
-**Cooling COP**
-
-COP<sub>R</sub> = Q̇<sub>e</sub> / Ẇ<sub>c</sub> = (6.50 kW) / (1.98 kW) = **3.28**
-
-**Condenser heat rejection**
-
-Q̇<sub>c</sub> = Q̇<sub>e</sub> + Ẇ<sub>c</sub> = 6.50 kW + 1.98 kW = **8.48 kW**
-
-**Compressor inlet volume flow**
-
-V̇<sub>1</sub> = ṁv<sub>1</sub> = (0.06724 kg/s)(0.048235 m³/kg) = **0.003243 m³/s**
-
-V̇<sub>1</sub> = (0.003243 m³/s)(3600 s/h) = **11.68 m³/h**
-
-## 4. Comparison table: R-134a and R-1234yf {#item-4}
+### Pressures
 
 | Quantity | R-134a | R-1234yf | Change |
 |---|---|---|---|
-| Evaporator pressure (bar absolute) | 3.626 | 3.73 | +2.9% |
-| Condenser pressure (bar absolute) | 13.189 | 13.02 | −1.3% |
+| Evaporator pressure (bar abs) | 3.626 | 3.73 | +2.9% |
+| Condenser pressure (bar abs) | 13.189 | 13.02 | −1.3% |
 | Compressor pressure ratio | 3.64 | 3.49 | −4.1% |
+
+### Performance side by side
+
+| Quantity | R-134a | R-1234yf | Change |
+|---|---|---|---|
 | Refrigeration effect (kJ/kg) | 129.20 | 96.67 | −25.2% |
 | Refrigerant mass flow rate (kg/s) | 0.05031 | 0.06724 | +33.7% |
 | Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.93 | – |
@@ -184,30 +202,50 @@ V̇<sub>1</sub> = (0.003243 m³/s)(3600 s/h) = **11.68 m³/h**
 | Compressor inlet volume flow (m³/s) | 0.002830 | 0.003243 | +14.6% |
 | Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | +14.6% |
 
-No percent change is given for the discharge enthalpy, because the R-134a and R-1234yf
-tables use different enthalpy reference points.
+The discharge enthalpy has no percent change: the two tables measure enthalpy from
+different reference points, so a percent comparison would be meaningless.
 
-## 5. Engineering discussion {#item-5}
+## Verdict: what has to change
 
-1. **Mass flow rate** rises by 33.7%, from 0.05031 kg/s to 0.06724 kg/s. R-1234yf picks up
-   less heat per kilogram (96.67 kJ/kg against 129.20 kJ/kg), so more refrigerant has to
-   circulate to deliver the same cooling.
-2. **Inlet volume flow rate** rises by 14.6%, from 10.19 m³/h to 11.68 m³/h.
-3. **Compressor displacement:** at the same speed and volumetric efficiency,
-   V<sub>d,yf</sub> / V<sub>d,134a</sub> = V̇<sub>1,yf</sub> / V̇<sub>1,134a</sub> = (11.68 m³/h) / (10.19 m³/h) = 1.15,
-   so the compressor needs roughly 15% more displacement.
-4. **Compressor power** rises by 10.6%, from 1.79 kW to 1.98 kW.
-5. **COP** falls by 9.6%, from 3.63 to 3.28.
-6. **Condenser heat rejection** rises by 2.3%, from 8.29 kW to 8.48 kW.
-7. **Pressures:** the evaporator pressure rises by 0.10 bar (2.9%), from 3.626 to 3.73 bar
-   absolute, and the condenser pressure falls by 0.17 bar (1.3%), from 13.189 to 13.02 bar
-   absolute, so the pressure ratio drops 4.1%, from 3.64 to 3.49.
-8. **Why the hardware has to change:** because R-1234yf carries less heat per kilogram, the
-   system must move more refrigerant to produce the same 6.50 kW of cooling. The compressor
-   needs about 15% more displacement and draws more power, and the expansion valve must pass
-   roughly 34% more mass flow over a slightly smaller pressure drop (9.29 bar instead of
-   9.56 bar). Both parts have to be resized even though the cooling duty and evaporator
-   temperature are unchanged.
+### More refrigerant, more volume
+
+The first thing that jumps out is how much more refrigerant has to move: 0.06724 kg/s
+instead of 0.05031 kg/s, a 33.7% rise. Each kilogram of R-1234yf soaks up only 96.67 kJ
+against R-134a's 129.20 kJ/kg, so the loop has to push a third more mass around to deliver
+the same 6.50 kW. That extra mass shows up at the compressor inlet too — the volume flow
+climbs 14.6%, from 10.19 to 11.68 m³/h — even though R-1234yf vapor is denser at 5 °C.
+
+### A bigger compressor, and a harder-working one
+
+That volume is what sizes the compressor. At the same speed and volumetric efficiency the
+displacement has to grow in step with the inlet volume flow: 11.68 / 10.19 = 1.15, so call
+it about 15% larger. It also has to work harder — power climbs 10.6%, from 1.79 kW to
+1.98 kW.
+
+### Less cooling per unit of work
+
+The efficiency penalty follows directly: the same 6.50 kW of cooling now costs 1.98 kW of
+compressor work instead of 1.79 kW, so the COP drops 9.6%, from 3.63 to 3.28.
+
+### More heat to throw away
+
+Everything the compressor adds ends up as heat at the condenser, so heat rejection rises
+with the power — 8.48 kW instead of 8.29 kW, up 2.3%.
+
+### Pressures barely move
+
+The pressures, meanwhile, are almost a non-event. The evaporator rises 0.10 bar (3.626 to
+3.73, +2.9%) and the condenser falls 0.17 bar (13.189 to 13.02, −1.3%), leaving the
+pressure ratio 4.1% lower at 3.49 instead of 3.64. Nothing in the pressure picture forces
+a redesign.
+
+### So both parts get resized
+
+The redesign is driven by flow, not pressure. The compressor needs roughly 15% more
+displacement plus the extra power, and the expansion valve has to pass about 34% more mass
+across a slightly smaller drop — 9.29 bar rather than 9.56 bar — or it will starve the
+evaporator. Both parts have to be resized, even though the cooling duty and the evaporator
+temperature never change.
 
 ## Sources
 
