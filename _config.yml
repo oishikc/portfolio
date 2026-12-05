@@ -22,6 +22,7 @@ sass:
 
 # Outputting
 permalink: /:categories/:title/
+future: true
 
 collections:
   pages:
