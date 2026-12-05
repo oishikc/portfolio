@@ -35,10 +35,6 @@ thermal-fluid systems and microfluidics, looking for research and internship opp
 ---
 
 ## Projects
-- **Automobile Air-Conditioning System (MAE 2210)**:  
-  *R-134a baseline and conversion to R-1234yf*  
-  - Determined the R-1234yf cycle states and performance from property tables  
-  - Found 33.7% more mass flow, about 15% more compressor displacement and a 9.6% lower COP for the same 6.50 kW of cooling  
 - **Portable Vitamin A Oil Fortification Device (Erickson Lab)**:  
   *Point-of-need quality-control device for fortified oil in rural Africa*  
   - Designed a capillary-driven sample chip in Fusion 360, prototyped by SLA printing, that normalizes oil volume and removes the pipetting step  
@@ -103,7 +99,6 @@ thermal-fluid systems and microfluidics, looking for research and internship opp
 ## Extracurricular Activities
 - Cornell Sitara, Captain, Bollywood fusion dance team  
 - Cornell Bioventures, Project Manager  
-- Markov, Chief Marketing Officer  
 - Cornell Strategy Solutions, Member  
 
 ---
