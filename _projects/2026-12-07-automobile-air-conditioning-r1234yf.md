@@ -7,8 +7,8 @@ technologies:
   - Vapor-Compression Refrigeration
   - R-1234yf
   - ASHRAE Property Tables
-image: /assets/images/r1234yf-ph-diagram.svg
-imagealt: Pressure–enthalpy diagram for R-1234yf showing the saturation dome and the vapor-compression cycle through states 1, 2s, 2, 3, and 4
+image: /assets/images/cycle-schematic.svg
+imagealt: "Vapor-compression refrigeration cycle schematic: compressor, condenser, expansion valve, and evaporator with states 1 to 4"
 featured: true
 permalink: /projects/automobile-air-conditioning-r1234yf/
 ---
@@ -104,8 +104,6 @@ All properties below are read directly from the supplied R-1234yf temperature ta
 | 2 | Actual outlet (superheated vapor) | 13.023 | > 50 | 395.94 | η<sub>c</sub> = 0.75 |
 | 3 | Saturated liquid (condenser outlet) | 13.023 | 50 | 269.85 | x₃ = 0 |
 | 4 | Two-phase mixture (valve outlet) | 3.731 | 5 | 269.85 | x₄ = 0.396 |
-
-The states are plotted on the pressure–enthalpy diagram at the top of this page: the saturation dome is drawn from the workbook temperature table, state 2s sits just inside the dome at 13.023 bar, and the actual discharge state 2 sits just outside it, in the superheated region.
 
 ## Part C — R-1234yf system performance
 
