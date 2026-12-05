@@ -1,6 +1,6 @@
 ---
 layout: project
-title: Automobile Air-Conditioning System: R-134a to R-1234yf Conversion
+title: "Automobile Air-Conditioning System: R-134a to R-1234yf Conversion"
 description: Swapping a car air conditioner from R-134a to R-1234yf at the same 6.50 kW of cooling. Operating pressures, cycle states, performance, and what the hardware change means.
 technologies:
   - Thermodynamics
