@@ -59,7 +59,7 @@ thermal-fluid systems and microfluidics, looking for research and internship opp
 ---
 
 ## Work Experience
-- **Cornell University Biomedical Device Project Team (CUBMD), R&D Sub-team Member — VeinSense**  
+- **Cornell University Biomedical Device Project Team (CUBMD), R&D Sub-team Member, VeinSense**  
   August, 2026 to Present  
   - Fabricating a tetrapolar bioimpedance-sensing IV catheter prototype: copper-tape electrode rings on a 3D-printed flexible TPU shaft, polyimide flex-circuit lead routing, PMod impedance analyzer front-end, Arduino Uno firmware and Raspberry Pi data processing  
   - Verified the signal chain and root-caused electrical faults using an oscilloscope, DMM, bench supply and signal generator; documented results to guide design iterations; trained in PCB design (EasyEDA) and DFM  
@@ -67,7 +67,7 @@ thermal-fluid systems and microfluidics, looking for research and internship opp
   July, 2026 to Present  
   - Designing a capillary-driven sample chip in Fusion 360, prototyped via SLA printing, that normalizes oil volume and removes the pipetting step to cut user error, training burden and plastic waste  
   - Validated device accuracy against HPLC using serial dilutions (±4% error); turned 12 customer discovery interviews with stakeholders into quality-control design requirements that shaped the next prototype  
-- **Dartmouth Cancer Center, Research Intern — Dartmouth POWERED Fellowship (Nguyen Group)**  
+- **Dartmouth Cancer Center, Research Intern, Dartmouth POWERED Fellowship (Nguyen Group)**  
   June, 2026 to August, 2026  
   - Synthesized stimuli-responsive bottlebrush polymer hydrogel/cryogel scaffolds (6+ formulations); characterized viscoelastic moduli and crosslink density via rheometry against 4 commercial gels; imaged pore morphology by SEM  
   - Quantified dexamethasone release via HPLC; won Best Project Pitch (1 of 20 fellows) at the NH-INBRE Annual Meeting (400+ attendees)  
@@ -82,7 +82,7 @@ thermal-fluid systems and microfluidics, looking for research and internship opp
 - **BAE Systems FOCUS Program, Team Captain & Program Mentor**  
   October, 2022 to December, 2024  
   - Led a team of 4 to design, build and program an autonomous VEX robot (rack-and-pinion linear actuator, sensors, control software) in BAE Systems' 11-week FOCUS engineering competition, placing 1st of 8 teams  
-  - Returned as mentor for 4 semesters (Spring 2023 – Fall 2024) coaching student teams in VEX programming, robotic mechanisms, gear trains, electronics and iterative troubleshooting  
+  - Returned as mentor for 4 semesters (Spring 2023 to Fall 2024) coaching student teams in VEX programming, robotic mechanisms, gear trains, electronics and iterative troubleshooting  
 
 ---
 
@@ -101,7 +101,7 @@ thermal-fluid systems and microfluidics, looking for research and internship opp
 ---
 
 ## Extracurricular Activities
-- Cornell Sitara, Captain — Bollywood fusion dance team  
+- Cornell Sitara, Captain, Bollywood fusion dance team  
 - Cornell Bioventures, Project Manager  
 - Markov, Chief Marketing Officer  
 - Cornell Strategy Solutions, Member  
