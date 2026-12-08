@@ -100,7 +100,7 @@ refrigerant is a two-phase mixture with quality x<sub>4</sub> = 0.329.
 
 The remaining baseline results are from my handwritten work:
 
-![Handwritten R-134a baseline calculations: cooling COP, condenser heat rejection, compressor inlet volume flow, and pressure ratio.](/assets/images/r1234yf-handwritten-r134a-baseline.jpg)
+![Handwritten R-134a baseline calculations: cooling COP, condenser heat rejection, compressor inlet volume flow, and pressure ratio.](/portfolio/assets/images/r1234yf-handwritten-r134a-baseline.jpg)
 
 ### R-134a baseline summary
 
@@ -130,7 +130,7 @@ specific volumes come from the R-1234yf tables.
 5 °C and 50 °C are both rows in the R-1234yf saturation-temperature table, so I read the
 pressures straight off it. No interpolation needed. My handwritten work is below:
 
-![Handwritten R-1234yf operating pressures and pressure ratio.](/assets/images/r1234yf-handwritten-part-a.jpg)
+![Handwritten R-1234yf operating pressures and pressure ratio.](/portfolio/assets/images/r1234yf-handwritten-part-a.jpg)
 
 ### Part B: Determine the four thermodynamic states
 
@@ -148,20 +148,20 @@ rearranged them so each property reads across the two temperatures:
 
 My handwritten work for the four states is below:
 
-![Handwritten R-1234yf state calculations: state 1, the saturated vapor at the compressor inlet.](/assets/images/r1234yf-handwritten-state-1.jpg)
+![Handwritten R-1234yf state calculations: state 1, the saturated vapor at the compressor inlet.](/portfolio/assets/images/r1234yf-handwritten-state-1.jpg)
 
-![Handwritten R-1234yf state calculations: states 3 and 4, the isentropic outlet state 2s, and the actual outlet state 2.](/assets/images/r1234yf-handwritten-part-b-states.jpg)
+![Handwritten R-1234yf state calculations: states 3 and 4, the isentropic outlet state 2s, and the actual outlet state 2.](/portfolio/assets/images/r1234yf-handwritten-part-b-states.jpg)
 
 The four states are summarized in the table I drew up from the calculations:
 
-![Handwritten state table for the R-1234yf cycle: states 1, 2s, 2, 3, and 4 with pressure, temperature, enthalpy, entropy, specific volume, and quality.](/assets/images/r1234yf-handwritten-state-table.jpg)
+![Handwritten state table for the R-1234yf cycle: states 1, 2s, 2, 3, and 4 with pressure, temperature, enthalpy, entropy, specific volume, and quality.](/portfolio/assets/images/r1234yf-handwritten-state-table.jpg)
 
 ### Part C: Calculate R-1234yf system performance
 
 With the states known, the rest of the cycle is six short calculations at the same 6.50 kW
 duty. My handwritten work is below:
 
-![Handwritten R-1234yf system performance calculations: refrigeration effect, mass flow rate, compressor power, cooling COP, condenser heat rejection, and compressor inlet volume flow.](/assets/images/r1234yf-handwritten-part-c.jpg)
+![Handwritten R-1234yf system performance calculations: refrigeration effect, mass flow rate, compressor power, cooling COP, condenser heat rejection, and compressor inlet volume flow.](/portfolio/assets/images/r1234yf-handwritten-part-c.jpg)
 
 ### Part D: Evaluate the conversion
 
