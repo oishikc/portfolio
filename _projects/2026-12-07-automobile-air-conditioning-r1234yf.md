@@ -157,14 +157,13 @@ different reference points, so a percent comparison would be meaningless.
    leaving the pressure ratio 4.1% lower at 3.49 instead of 3.64. Nothing about the pressures
    forces a redesign.
 8. **Why the compressor and expansion valve may need changes:** this is a flow problem, not
-   a pressure problem. The compressor needs 14.6% more suction volumetric flow and 10.5% more
-   power to deliver the same cooling capacity. A drop-in R-134a compressor running at the same
-   speed will under-deliver unless its displacement is increased (or its speed is raised), and
-   it must also handle the slightly higher shaft power. Because isentropic compression (state
-   2s) ends inside the saturation dome, ensuring adequate suction superheat in real operation
-   is important to avoid liquid slugging. The expansion valve must pass 33.7% more mass flow
-   across a slightly smaller pressure drop (9.29 bar rather than 9.56 bar), while managing a
-   higher flash-gas quality at the outlet (x<sub>4</sub> = 0.396 vs. 0.329). An unmodified
-   R-134a expansion valve would likely be undersized and restrict flow, starving the evaporator.
-   Both parts have to be resized, even though the cooling duty and the evaporator temperature
-   never change.
+a pressure problem. The compressor needs 14.6% more suction volumetric flow and 10.5% more
+power for the same cooling capacity, so a drop-in R-134a compressor at the same speed will
+under-deliver unless its displacement is increased (or its speed is raised). Because
+isentropic compression (state 2s) ends inside the saturation dome, adequate suction superheat
+matters in real operation to avoid liquid slugging. The expansion valve must pass 33.7% more
+mass flow across a slightly smaller pressure drop (9.29 bar rather than 9.56 bar), with a
+higher flash-gas quality at the outlet (x<sub>4</sub> = 0.396 vs. 0.329). An unmodified
+R-134a expansion valve would likely be undersized and restrict flow, starving the evaporator.
+Both parts have to be resized, even though the cooling duty and the evaporator temperature
+never change.
