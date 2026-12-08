@@ -7,7 +7,7 @@ technologies:
   - Truss Analysis
   - Structural Design
 featured: true
-image: /assets/images/truss-bridge-sketch.jpg
+image: /assets/images/truss-bridge-diagram.jpg
 imagealt: "Hand-drawn dimensioned side view of the pedestrian truss bridge: 12.0 m span in four 3.0 m panels, polygonal top chord rising from 2.0 m at the shoulders to 2.5 m at the center, Warren web, pin support at the left and roller at the right."
 permalink: /projects/pedestrian-truss-bridge/
 ---
