@@ -67,8 +67,6 @@ refrigerant.
 The R-134a baseline values below come from the course-text R-134a property tables, by
 interpolation in the saturated-temperature table and the superheated-vapor table.
 
-My handwritten work for the baseline is below:
-
 ![Handwritten R-134a baseline work: saturation pressures, state table, refrigeration effect, mass flow rate, and compressor outlet enthalpies.](/portfolio/assets/images/r134a-handwritten-baseline-1.jpg)
 
 ![Handwritten R-134a baseline work: cooling COP, condenser heat rejection, compressor inlet volume flow, and pressure ratio.](/portfolio/assets/images/r134a-handwritten-baseline-2.jpg)
@@ -99,7 +97,7 @@ specific volumes come from the R-1234yf tables.
 ### Part A: Determine the R-1234yf operating pressures
 
 5 °C and 50 °C are both rows in the R-1234yf saturation-temperature table, so I read the
-pressures straight off it. No interpolation needed. My handwritten work is below:
+pressures straight off it. No interpolation needed.
 
 ![Handwritten R-1234yf operating pressures and pressure ratio.](/portfolio/assets/images/r1234yf-handwritten-part-a.jpg)
 
@@ -117,8 +115,6 @@ rearranged them so each property reads across the two temperatures:
 | s<sub>g</sub> (kJ/(kg·K)) | 1.5987 | 1.6092 |
 | v<sub>g</sub> (m³/kg) | 0.048235 | N/A |
 
-My handwritten work for the four states is below:
-
 ![Handwritten R-1234yf state calculations: state 1, the saturated vapor at the compressor inlet.](/portfolio/assets/images/r1234yf-handwritten-state-1.jpg)
 
 ![Handwritten R-1234yf state calculations: states 3 and 4, the isentropic outlet state 2s, and the actual outlet state 2.](/portfolio/assets/images/r1234yf-handwritten-part-b-states.jpg)
@@ -135,8 +131,6 @@ The four states are summarized in the table I drew up from the calculations:
 
 The comparison below puts the R-1234yf results next to the R-134a baseline. The eight
 questions from the assignment are answered after the table.
-
-My handwritten comparison table is below:
 
 ![Handwritten comparison table: R-134a versus R-1234yf operating pressures, pressure ratio, refrigeration effect, compressor discharge enthalpy, compressor power, cooling COP, condenser heat rejection, compressor inlet volume flow, and refrigerant mass flow rate, with percent changes.](/portfolio/assets/images/r1234yf-handwritten-comparison-table.jpg)
 
