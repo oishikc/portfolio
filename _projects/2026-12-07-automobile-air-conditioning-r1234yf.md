@@ -54,12 +54,12 @@ refrigerant.
 
 | Parameter | Specified value |
 |---|---|
-| Evaporator cooling capacity, Q̇<sub>e</sub> | 6.50 kW |
-| Evaporator saturation temperature, T<sub>e</sub> | 5 °C |
-| Condenser saturation temperature, T<sub>c</sub> | 50 °C |
+| Evaporator cooling capacity | 6.50 kW |
+| Evaporator saturation temperature | 5 °C |
+| Condenser saturation temperature | 50 °C |
 | Compressor inlet superheat | 0 K |
 | Condenser outlet subcooling | 0 K |
-| Compressor isentropic efficiency, η<sub>c</sub> | 0.75 |
+| Compressor isentropic efficiency | 0.75 |
 | Expansion valve | Isenthalpic |
 
 ## 3. R-134a baseline: supplied operating conditions and results
