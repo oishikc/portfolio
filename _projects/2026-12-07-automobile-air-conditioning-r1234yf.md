@@ -67,40 +67,11 @@ refrigerant.
 The R-134a baseline values below come from the course-text R-134a property tables, by
 interpolation in the saturated-temperature table and the superheated-vapor table.
 
-### Saturation pressures
+My handwritten work for the baseline is below:
 
-At the evaporator temperature of 5 °C, P<sub>1</sub> = P<sub>4</sub> = P<sub>sat</sub>(5 °C)
-= **3.626 bar absolute**. At the condenser temperature of 50 °C, P<sub>2</sub> = P<sub>3</sub>
-= P<sub>sat</sub>(50 °C) = **13.189 bar absolute**.
+![Handwritten R-134a baseline work: saturation pressures, state table, refrigeration effect, mass flow rate, and compressor outlet enthalpies.](/portfolio/assets/images/r134a-handwritten-baseline-1.jpg)
 
-### R-134a state properties
-
-State 1 is saturated vapor at 5 °C. State 3 is saturated liquid at 50 °C. The property
-values are:
-
-| State | Description | P (bar abs) | T (°C) | h (kJ/kg) |
-|---|---|---|---|---|
-| 1 | Saturated vapor, compressor inlet | 3.626 | 5 | 250.665 |
-| 2s | Isentropic compressor outlet | 13.189 | N/A | 277.33 |
-| 2 | Actual compressor outlet | 13.189 | N/A | 286.22 |
-| 3 | Saturated liquid, condenser outlet | 13.189 | 50 | 121.465 |
-| 4 | Expansion-valve outlet | 3.626 | N/A | 121.465 |
-
-At state 1, the additional properties needed for the compressor calculation are
-s<sub>1</sub> = 0.91595 kJ/(kg·K) and v<sub>1</sub> = 0.05625 m³/kg. At state 4, the
-refrigerant is a two-phase mixture with quality x<sub>4</sub> = 0.329.
-
-### R-134a performance calculations
-
-- Refrigerating effect: q<sub>e</sub> = h<sub>1</sub> − h<sub>4</sub> = 250.665 − 121.465 = **129.20 kJ/kg**
-- Mass flow rate: ṁ = Q̇<sub>e</sub> / q<sub>e</sub> = 6.50 / 129.20 = **0.05031 kg/s**
-- Isentropic outlet enthalpy: with s<sub>2s</sub> = s<sub>1</sub> and P<sub>2s</sub> = P<sub>2</sub>, interpolation in the superheated R-134a table gives h<sub>2s</sub> = **277.33 kJ/kg**
-- Actual outlet enthalpy: h<sub>2</sub> = h<sub>1</sub> + (h<sub>2s</sub> − h<sub>1</sub>) / η<sub>c</sub> = 250.665 + (277.33 − 250.665) / 0.75 = **286.22 kJ/kg**
-- Compressor power: Ẇ<sub>c</sub> = ṁ(h<sub>2</sub> − h<sub>1</sub>) = 0.05031 × (286.22 − 250.665) = **1.79 kW**
-
-The remaining baseline results are from my handwritten work:
-
-![Handwritten R-134a baseline calculations: cooling COP, condenser heat rejection, compressor inlet volume flow, and pressure ratio.](/portfolio/assets/images/r1234yf-handwritten-r134a-baseline.jpg)
+![Handwritten R-134a baseline work: cooling COP, condenser heat rejection, compressor inlet volume flow, and pressure ratio.](/portfolio/assets/images/r134a-handwritten-baseline-2.jpg)
 
 ### R-134a baseline summary
 
@@ -158,36 +129,16 @@ The four states are summarized in the table I drew up from the calculations:
 
 ### Part C: Calculate R-1234yf system performance
 
-With the states known, the rest of the cycle is six short calculations at the same 6.50 kW
-duty. My handwritten work is below:
-
 ![Handwritten R-1234yf system performance calculations: refrigeration effect, mass flow rate, compressor power, cooling COP, condenser heat rejection, and compressor inlet volume flow.](/portfolio/assets/images/r1234yf-handwritten-part-c.jpg)
 
 ### Part D: Evaluate the conversion
 
 The comparison below puts the R-1234yf results next to the R-134a baseline. The eight
-questions from the assignment are answered after the tables.
+questions from the assignment are answered after the table.
 
-#### Pressures
+My handwritten comparison table is below:
 
-| Quantity | R-134a | R-1234yf | Change |
-|---|---|---|---|
-| Evaporator pressure (bar abs) | 3.626 | 3.731 | +2.9% (+0.105 bar) |
-| Condenser pressure (bar abs) | 13.189 | 13.023 | −1.3% (−0.166 bar) |
-| Compressor pressure ratio | 3.64 | 3.49 | −4.1% |
-
-#### Performance
-
-| Quantity | R-134a | R-1234yf | Change |
-|---|---|---|---|
-| Refrigeration effect (kJ/kg) | 129.20 | 96.67 | −25.2% |
-| Refrigerant mass flow rate (kg/s) | 0.05031 | 0.06724 | +33.7% |
-| Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.94 | N/A |
-| Compressor power (kW) | 1.79 | 1.98 | +10.5% (+0.19 kW) |
-| Cooling COP | 3.63 | 3.28 | −9.6% |
-| Condenser heat rejection (kW) | 8.29 | 8.48 | +2.3% (+0.19 kW) |
-| Compressor inlet volume flow (m³/s) | 0.002830 | 0.003243 | +14.6% |
-| Compressor inlet volume flow (m³/h) | 10.19 | 11.68 | +14.6% |
+![Handwritten comparison table: R-134a versus R-1234yf operating pressures, pressure ratio, refrigeration effect, compressor discharge enthalpy, compressor power, cooling COP, condenser heat rejection, compressor inlet volume flow, and refrigerant mass flow rate, with percent changes.](/portfolio/assets/images/r1234yf-handwritten-comparison-table.jpg)
 
 The discharge enthalpy has no percent change: the two tables measure enthalpy from
 different reference points, so a percent comparison would be meaningless.
@@ -203,7 +154,7 @@ different reference points, so a percent comparison would be meaningless.
    volume-flow ratio: V<sub>d,yf</sub> / V<sub>d,134a</sub> = 11.68 / 10.19 = 1.146. The
    compressor displacement must increase by 14.6% to maintain the same 6.50 kW cooling capacity.
 4. **Compressor power:** up 10.5% (+0.19 kW, from 1.79 to 1.98 kW).
-5. **Cooling COP:** down 9.6%, from 3.63 to 3.28. The same 6.50 kW of cooling now costs
+5. **Cooling COP:** down 9.5%, from 3.63 to 3.29. The same 6.50 kW of cooling now costs
    1.98 kW of compressor work instead of 1.79 kW.
 6. **Condenser heat rejection:** up 2.3%, from 8.29 to 8.48 kW. Everything the compressor
    adds ends up as heat at the condenser.
