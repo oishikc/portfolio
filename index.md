@@ -5,4 +5,6 @@ title: Home
 
 ## About me
 
-I'm a sophomore at Cornell studying Biological Engineering and Mechanical Engineering. In the Erickson Lab I work on a portable device that measures vitamin A in fortified oil, and on the Cornell Biomedical Device project team I'm building a bioimpedance-sensing IV catheter. This site collects my coursework and projects in thermodynamics, medical devices, and microfluidics.
+Hi, I'm Oishik. My favorite part of a project is getting a prototype on the bench and seeing what I can learn from it. In Cornell's Erickson Lab, I'm designing a small chip for a portable device that measures vitamin A in fortified cooking oil. On Cornell's Biomedical Device Project Team, I'm helping build an IV catheter prototype with built-in electrical sensing.
+
+This portfolio brings together my projects and work experience, from class designs and team builds to research and internships. I share what I worked on, how I approached it, and what I learned along the way. Thanks for stopping by!
