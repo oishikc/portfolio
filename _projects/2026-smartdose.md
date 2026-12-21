@@ -8,7 +8,7 @@ technologies:
   - Arduino
   - EasyEDA
 image: /assets/images/smartdose/assembly.jpg
-imagealt: "Exploded SmartDose CAD render showing two strap-mounted parts on a prescription vial and a separate electronics enclosure"
+imagealt: "Angled SmartDose CAD render showing the prescription vial, its strap-mounted attachments, and the blue electronics enclosure"
 ---
 
 **My role.** I worked with two teammates on Cornell's Biomedical Device Project Team. I designed the modular mounts in Fusion 360, prototyped four 3D-printed components, and engineered the Arduino-based bottle-opening detector.
