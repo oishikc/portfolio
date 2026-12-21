@@ -35,10 +35,16 @@ We designed SmartDose for people who want a stand-alone medication reminder that
 I chose rigid PLA for FDM prototyping and used adjustable 15 mm hook-and-loop straps to accommodate different vial diameters. The straps provide the adjustment and keep the original cap in use. In Fusion 360, I modeled a covered pocket to retain the **6 × 3 mm neodymium magnet**, strap slots, a cable exit, and a sliding cover for the reed-switch holder. I used tolerance analysis to set assembly clearances and planned fit checks with calipers before locking the dimensions.
 
 <div class="row g-3 my-4 align-items-start">
-  <figure class="col-12 col-sm-6 mb-0">
-    <img class="img-fluid rounded-3" src="{{ '/assets/images/smartdose/sensor-mount.jpg' | relative_url }}" width="1050" height="620" loading="lazy" alt="CAD model of the reed-switch holder with its sliding cover partly open">
-    <figcaption class="small mt-2">The modular sensor mount has a sliding cover for assembly.</figcaption>
-  </figure>
+  <div class="col-12 col-sm-6 d-flex flex-column gap-3">
+    <figure class="mb-0">
+      <img class="img-fluid rounded-3" src="{{ '/assets/images/smartdose/sensor-mount.jpg' | relative_url }}" width="1050" height="620" loading="lazy" alt="CAD model of the reed-switch holder with its sliding cover partly open">
+      <figcaption class="small mt-2">The modular sensor mount has a sliding cover for assembly.</figcaption>
+    </figure>
+    <figure class="mb-0">
+      <img class="img-fluid rounded-3" src="{{ '/assets/images/smartdose/magnet-holder.jpg' | relative_url }}" width="978" height="631" loading="lazy" alt="CAD model of the cap magnet holder with a round pocket and two strap slots">
+      <figcaption class="small mt-2">The cap mount has a recessed pocket for the neodymium magnet and slots for the strap.</figcaption>
+    </figure>
+  </div>
   <figure class="col-12 col-sm-6 mb-0">
     <img class="img-fluid rounded-3" src="{{ '/assets/images/smartdose/printed-enclosure.jpg' | relative_url }}" width="750" height="1000" loading="lazy" alt="Black 3D-printed SmartDose electronics enclosure on a workbench">
     <figcaption class="small mt-2">The printed enclosure for the controller and reminder electronics.</figcaption>
