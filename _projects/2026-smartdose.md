@@ -1,17 +1,17 @@
 ---
 layout: project
 title: "SmartDose: Medication Reminder Device"
-description: "A retrofit prototype that fits existing prescription vials, gives light and sound reminders, and records when the bottle was last opened."
+description: "A prototype attachment designed to add scheduled reminders and bottle-access tracking to existing prescription vials."
 technologies:
   - Fusion 360
-  - 3D printing
-  - Arduino
+  - FDM prototyping
+  - Arduino / C++
   - EasyEDA
 image: /assets/images/smartdose/angled-cover.jpg
 imagealt: "Angled SmartDose CAD render showing the prescription vial, its strap-mounted attachments, and the blue electronics enclosure"
 ---
 
-**My role.** I worked with two teammates on Cornell's Biomedical Device Project Team. I designed the modular mounts in Fusion 360, prototyped four 3D-printed components, and engineered the Arduino-based bottle-opening detector.
+**My role.** I worked with two teammates on Cornell's Biomedical Device Project Team. I designed the parametric mounts in Fusion 360, prototyped four 3D-printed components, and developed the Arduino-based bottle-opening detector.
 
 <dl class="row row-cols-1 row-cols-sm-3 g-3 my-4 pb-3 border-bottom" aria-label="Prototype results">
   <div class="col">
@@ -24,13 +24,15 @@ imagealt: "Angled SmartDose CAD render showing the prescription vial, its strap-
   </div>
   <div class="col">
     <dt class="fs-3">25% less material</dt>
-    <dd class="mb-0">After refining the printed components</dd>
+    <dd class="mb-0">Across four iterated FDM components, with a 95% print success rate</dd>
   </div>
 </dl>
 
-## Designing around an existing bottle
+## Mechanical design and trade-offs
 
-We designed SmartDose for older adults who prefer a stand-alone reminder and want to keep using their existing prescription vials. I separated the design into a magnet mount on the cap, a sensor mount on the bottle, and an enclosure for the electronics. Adjustable hook-and-loop straps let the mounts fit different vial diameters without drilling or replacing the cap. I used tolerance analysis to refine the printed parts and account for component fit and assembly clearance.
+We designed SmartDose for people who want a stand-alone medication reminder that fits their existing prescription vial. I split the design into three modules: a cap-mounted magnet holder, a bottle-mounted sensor holder, and a separate electronics enclosure. The modules can be repositioned or revised independently, which makes it easier to adjust the sensor alignment and reuse the enclosure.
+
+I chose rigid PLA for FDM prototyping and used adjustable 15 mm hook-and-loop straps to accommodate different vial diameters. The straps provide the adjustment and keep the original cap in use. In Fusion 360, I modeled a covered pocket to retain the **6 × 3 mm neodymium magnet**, strap slots, a cable exit, and a sliding cover for the reed-switch holder. I used tolerance analysis to set assembly clearances and planned fit checks with calipers before locking the dimensions.
 
 <div class="row g-3 my-4 align-items-start">
   <figure class="col-12 col-sm-6 mb-0">
@@ -43,15 +45,21 @@ We designed SmartDose for older adults who prefer a stand-alone reminder and wan
   </figure>
 </div>
 
-## Sensing and reminders
+## Embedded hardware and sensing
 
-A magnet on the cap changes the state of a reed switch as it moves away from the bottle. An Arduino Nano reads the switch, and a real-time clock provides timestamps for opening events and triggers the planned LED and buzzer reminders. The opening log gives the user a record of bottle access.
+We selected the **MC-38 magnetic reed switch** because its passive two-wire contact can feed a digital input on the **Arduino Nano Every** using the internal pull-up resistor. When the cap magnet moves far enough away, the contact changes state. That gives the controller a digital signal without requiring an analog sensor interface.
+
+The **embedded C++ firmware design** uses a state machine to distinguish a closed cap, a possible opening, and a qualified access event. Debouncing filters brief switch chatter, and a sustained transition qualifies the event for a timestamp. A **DS3231 real-time clock** communicates over **I²C**, supplies the time for the access log, and supports scheduled LED and buzzer alerts. An opening event represents probable bottle access.
+
+Our **EasyEDA** board layout documents the Arduino connections for the sensor, clock, and alerts. The proposed rechargeable architecture uses a protected LiPo cell, USB-C charging with power-path management, and a regulated 5 V supply. We planned to verify sensing and reminders on USB power before integrating the battery.
 
 <figure class="my-4">
   <img class="img-fluid rounded-3" src="{{ '/assets/images/smartdose/board-layout.jpg' | relative_url }}" width="1150" height="661" loading="lazy" alt="EasyEDA board layout showing the Arduino Nano footprint and routing to the sensor, clock, LED, and buzzer connectors">
-  <figcaption class="small mt-2">The EasyEDA layout brings the controller and peripheral connections onto one board.</figcaption>
+  <figcaption class="small mt-2">The EasyEDA board layout shows the Arduino footprint and connections for the sensor, real-time clock, LED, and buzzer.</figcaption>
 </figure>
 
 ## What I would test next
 
-The simulated cycles established a baseline for the sensor. The next test would vary cap rotation and strap alignment to see how reliably the prototype can distinguish a partial turn from cap removal. I would also measure the integrated prototype's power draw and discharge time against the seven-day battery life goal.
+The simulated open and close cycles established a baseline for detection accuracy. The next test would measure **rotational false positives** across different vial designs. A threaded cap can carry the magnet out of range before the cap comes off. I would vary the rotation angle, magnet-to-sensor gap, and strap alignment, then count false positives separately from missed openings. I would also check that the mounts preserve normal child-resistant cap operation.
+
+For the rechargeable build, the design targets were **seven days per charge** and **under $65 in prototype materials**. I would measure current draw in idle, alert, and logging states and run a discharge test to see whether the power system could meet the endurance target.
