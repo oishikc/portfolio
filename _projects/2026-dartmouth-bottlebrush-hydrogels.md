@@ -7,8 +7,8 @@ technologies:
   - ROMP
   - Rheometry
   - HPLC and SEM
-image: /assets/images/dartmouth-hydrogels/protein-assay-plate.jpg
-imagealt: "Photograph of a purple 96-well assay plate used to measure protein released from hydrogel samples"
+image: /assets/images/dartmouth-hydrogels/bottlebrush-architecture.jpg
+imagealt: "Diagram comparing terminal and branched bottlebrush architectures, with drug positioned either at the side-chain ends or closer to the backbone"
 ---
 
 **My role.** As a Dartmouth POWERED research fellow in the Nguyen Group at Dartmouth Cancer Center, I synthesized and characterized bottlebrush polymer hydrogels and cryogels. I worked across formulation, mechanical testing, microscopy, and drug-release analysis. I presented the work at the NH-INBRE Annual Meeting and received **Best Project Pitch**.
@@ -36,16 +36,27 @@ Our team explored a local delivery material for dexamethasone, an anti-inflammat
 
 A bottlebrush polymer has a backbone with densely packed side chains. We used **ring-opening metathesis polymerization (ROMP)** to build two architectures. In the terminal design, dexamethasone sits at the end of a side chain. In the branched design, it sits closer to the backbone. At the same polymer content, comparing the two architectures let us examine how drug placement affected the release profile.
 
-<figure class="my-4">
-  <img class="img-fluid rounded-3" src="{{ '/assets/images/dartmouth-hydrogels/bottlebrush-architecture.jpg' | relative_url }}" width="1067" height="576" loading="lazy" alt="Two bottlebrush polymer diagrams comparing drug placement at the ends of side chains and closer to the backbone">
-  <figcaption class="small mt-2">Terminal and branched bottlebrush architectures from my research poster.</figcaption>
-</figure>
+<div class="row g-3 my-4 align-items-start">
+  <figure class="col-12 col-sm-6 mb-0">
+    <img class="img-fluid w-100 rounded-3" style="aspect-ratio: 4 / 3; object-fit: cover; object-position: center 89%;" src="{{ '/assets/images/dartmouth-hydrogels/branched-hydrogel.jpg' | relative_url }}" width="840" height="1120" loading="lazy" alt="Vial containing the branched bottlebrush hydrogel sample">
+    <figcaption class="small mt-2"><strong>Branched configuration.</strong> Dexamethasone sits closer to the polymer backbone.</figcaption>
+  </figure>
+  <figure class="col-12 col-sm-6 mb-0">
+    <img class="img-fluid w-100 rounded-3" style="aspect-ratio: 4 / 3; object-fit: cover; object-position: center 70%;" src="{{ '/assets/images/dartmouth-hydrogels/terminal-hydrogel.jpg' | relative_url }}" width="840" height="1120" loading="lazy" alt="Vial containing the terminal bottlebrush hydrogel sample">
+    <figcaption class="small mt-2"><strong>Terminal configuration.</strong> Dexamethasone sits at the end of the side chain.</figcaption>
+  </figure>
+</div>
 
 I developed at least six gel formulations and used **rheometry** to characterize viscoelastic moduli and estimate crosslink density. Frequency sweeps, stress-relaxation measurements, and compression-to-failure tests helped assess how the gels responded to deformation. I used **scanning electron microscopy (SEM)** to examine pore morphology and benchmarked the gel behavior against commercial formulations.
 
 ## What the release assays showed
 
 In the commercial-gel screen, I used bovine serum albumin (BSA) as a model protein. The four gels released **32% to 66%** of the loaded protein by 48 hours, showing how strongly the gel formulation affected release in that assay.
+
+<figure class="my-4" style="max-width: 30rem;">
+  <img class="img-fluid rounded-3" src="{{ '/assets/images/dartmouth-hydrogels/protein-assay-plate.jpg' | relative_url }}" width="828" height="565" loading="lazy" alt="Purple 96-well assay plate used to quantify protein released from hydrogel samples">
+  <figcaption class="small mt-2">The colorimetric assay plate used to quantify model protein released from the commercial gels.</figcaption>
+</figure>
 
 I used **high-performance liquid chromatography (HPLC)** to quantify dexamethasone release from the bottlebrush gels. At 10% polymer content, the terminal gel released **50%** by 48 hours, compared with **37%** for the branched gel. An exploratory 5% terminal formulation released **56%** by 48 hours. These bench results helped identify drug placement and polymer content as design variables for follow-up testing.
 
