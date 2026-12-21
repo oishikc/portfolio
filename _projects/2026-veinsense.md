@@ -21,17 +21,32 @@ IV infiltration happens when fluid leaves a vein and enters the surrounding tiss
 
 The catheter CAD uses four circumferential electrode seats near the tip and leaves a central channel for fluid delivery. In the **tetrapolar** design, the outer electrode pair applies an alternating excitation signal and the inner pair measures the resulting voltage. Separating excitation from voltage sensing reduces the effect of electrode contact impedance on the measurement.
 
-I worked on copper-tape electrode rings for a flexible, 3D-printed TPU shaft and polyimide flex-circuit lead routing. The bench setup used an impedance analyzer front end, Arduino Uno firmware, and Raspberry Pi data processing. I used an oscilloscope, digital multimeter, bench supply, and signal generator to check the signal path and document faults for the next design iteration.
+I worked on copper-tape electrode rings for a flexible, 3D-printed TPU shaft and polyimide flex-circuit lead routing.
+
+## Impedance measurement hardware
+
+The bench setup used an AD5933 impedance analyzer front end, Arduino Uno firmware, and Raspberry Pi data processing. I used an oscilloscope, digital multimeter, bench supply, and signal generator to check the signal path and document faults for the next design iteration.
+
+<figure class="my-4">
+  <a href="{{ '/assets/images/veinsense/impedance-front-end.png' | relative_url }}" aria-label="Open the full-size AD5933 circuit diagram and breadboard photo">
+    <img class="img-fluid rounded-3" src="{{ '/assets/images/veinsense/impedance-front-end.png' | relative_url }}" width="1002" height="422" loading="lazy" alt="Annotated AD5933 circuit schematic beside a breadboard, with matching colors for the signal conditioning and measurement blocks">
+  </a>
+  <figcaption class="small mt-2">The color-coded schematic and breadboard show how the circuit conditions the excitation signal and measures voltage and current.</figcaption>
+</figure>
 
 ## PVA formulation testing and phantom characterization
 
-<div class="row g-4 my-3 align-items-start">
-  <div class="col-12 col-md-7">
-    <p>To test the setup on the bench, our team built tissue phantoms, or physical models that mimic aspects of tissue. We used molded PVA cryogel around an alginate model vessel.</p>
-    <p>I helped compare <strong>two PVA formulations, 9.1 and 10.5 wt% PVA</strong>, and characterize them with preliminary impedance measurements. These trials were run without fluid flow to establish a baseline. Repeat readings varied in one formulation, which highlighted the need to control probe placement and verify measurement repeatability before running a controlled infiltration test.</p>
-  </div>
-  <figure class="col-12 col-md-5 mb-0">
-    <img class="img-fluid rounded-3" src="{{ '/assets/images/veinsense/phantom-bench.jpg' | relative_url }}" width="550" height="984" loading="lazy" alt="Early wired catheter prototype connected to a measurement board in a tissue-phantom bench setup">
-    <figcaption class="small mt-2">Early prototype setup for collecting baseline impedance readings in a tissue phantom.</figcaption>
+To test the setup on the bench, our team built tissue phantoms, or physical models that mimic aspects of tissue. We used molded PVA cryogel around an alginate model vessel.
+
+I helped compare **two PVA formulations, 9.1 and 10.5 wt% PVA**, and characterize them with preliminary impedance measurements. These trials were run without fluid flow to establish a baseline. Repeat readings varied in one formulation, which highlighted the need to control probe placement and verify measurement repeatability before running a controlled infiltration test.
+
+<div class="row g-3 my-4 align-items-start">
+  <figure class="col-12 col-sm-6 mb-0">
+    <img class="img-fluid w-100 rounded-3" style="aspect-ratio:3/4;object-fit:cover;object-position:center 65%;" src="{{ '/assets/images/veinsense/phantom-bench.jpg' | relative_url }}" width="550" height="984" loading="lazy" alt="Early wired catheter prototype connected to a measurement board in a tissue-phantom bench setup">
+    <figcaption class="small mt-2">Early setup for collecting baseline impedance readings.</figcaption>
+  </figure>
+  <figure class="col-12 col-sm-6 mb-0">
+    <img class="img-fluid w-100 rounded-3" style="aspect-ratio:3/4;object-fit:cover;" src="{{ '/assets/images/veinsense/phantom-bench-blue.png' | relative_url }}" width="273" height="375" loading="lazy" alt="Wired catheter prototype inserted into a gel phantom in a blue container during bench testing">
+    <figcaption class="small mt-2">The wired catheter prototype positioned in a gel phantom during bench testing.</figcaption>
   </figure>
 </div>
