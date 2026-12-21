@@ -1,6 +1,6 @@
 ---
 layout: project
-title: "VoluSip | Controlled-sip drinking cup"
+title: "VoluSip: Controlled-Sip Drinking Cup for Dysphagia"
 description: "A gravity-fed cup concept for people with swallowing difficulties, designed to dispense 5 mL sips without returning the cup upright between sips."
 technologies:
   - Mechanical design
