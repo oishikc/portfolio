@@ -7,7 +7,7 @@ technologies:
   - 3D printing
   - Arduino
   - EasyEDA
-image: /assets/images/smartdose/assembly.jpg
+image: /assets/images/smartdose/angled-cover.jpg
 imagealt: "Angled SmartDose CAD render showing the prescription vial, its strap-mounted attachments, and the blue electronics enclosure"
 ---
 
