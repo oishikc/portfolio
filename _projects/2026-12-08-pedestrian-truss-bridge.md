@@ -1,4 +1,5 @@
 ---
+published: false
 layout: project
 title: "Pedestrian Truss Bridge Design"
 description: A 12 m pedestrian truss bridge designed for a span in Ithaca, carrying a 30 kN pedestrian load with a factor of safety of 2.0 and deflection under 25 mm.
