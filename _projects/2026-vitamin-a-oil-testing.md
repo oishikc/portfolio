@@ -7,8 +7,9 @@ technologies:
   - Fusion 360
   - Fluorescence imaging
   - Raspberry Pi and Arduino
-image: /assets/images/vitamin-a/oil-wick-cad.png
-imagealt: "CAD render of the oil-wicking chip, showing the base with a recessed strip path and the lid with a loading port and optical window"
+image: /assets/images/vitamin-a/reader-camera-and-chip.jpg
+imagealt: "Photo of the vitamin A reader, with the camera above the sample area and the chip guide extending from the right"
+image_position: "50% 25%"
 ---
 
 **My role.** As an undergraduate researcher in Cornell's Erickson Lab, I design and prototype the microfluidic sample chip for a portable vitamin A reader. The project aims to make fortification quality checks easier to perform in rural African settings. My work spans chip design, bench testing against a laboratory reference, and building the pilot devices.
@@ -33,6 +34,11 @@ imagealt: "CAD render of the oil-wicking chip, showing the base with a recessed 
 I designed a two-piece chip in **Fusion 360** and iterated the base and lid using **stereolithography (SLA) 3D printing**. Oil enters through a loading port and travels along a porous strip by capillary action. The strip sits in a recessed path, and the lid exposes a defined area for the camera. I designed the housing to seat snugly in the reader so the optical window lands in the same part of the frame on each insertion.
 
 The chip is designed to standardize the oil volume presented to the reader and remove manual pipetting from the field workflow. Simplifying that step would reduce opportunities for handling errors, shorten training, and cut plastic pipette-tip waste.
+
+<figure class="my-4">
+  <img class="img-fluid rounded-3" src="{{ '/assets/images/vitamin-a/oil-wick-cad.png' | relative_url }}" width="1400" height="780" loading="lazy" alt="CAD render of the oil-wicking chip base and lid, showing the recessed strip path, loading port, and optical window">
+  <figcaption class="small mt-2">CAD render of the two-piece wicking chip, with the lid and base shown separately.</figcaption>
+</figure>
 
 ## Choosing the wicking material
 
