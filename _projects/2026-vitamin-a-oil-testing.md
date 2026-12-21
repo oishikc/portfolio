@@ -47,6 +47,18 @@ I screened **six porous substrates** using 50 µL of fortified coconut oil and f
 
 ## How the camera reads the sample
 
+<figure class="my-4">
+  <div class="position-relative overflow-hidden rounded-3" style="aspect-ratio: 11 / 10;">
+    <img class="w-100 h-100" style="object-fit: cover; object-position: center top;" src="{{ '/assets/images/vitamin-a/reader-camera-and-chip.jpg' | relative_url }}" width="1080" height="1440" loading="lazy" alt="Close-up of the actual vitamin A reader, with the camera and lens at upper left and the horizontal chip guide extending from the lower right">
+    <span class="position-absolute translate-middle rounded-pill px-2 fw-bold border border-dark" style="left: 27%; top: 25%; color: #14252d; background: #b9e8ff;" aria-hidden="true">1</span>
+    <span class="position-absolute translate-middle rounded-pill px-2 fw-bold border border-dark" style="left: 79%; top: 77%; color: #271c0d; background: #ffda82;" aria-hidden="true">← 2</span>
+  </div>
+  <figcaption class="small mt-2">
+    <strong>1. Camera and lens.</strong> The camera is mounted above the sample area and looks down at the chip's optical window.<br>
+    <strong>2. Chip guide.</strong> The chip slides in from the right along the lower guide until its window sits beneath the camera.
+  </figcaption>
+</figure>
+
 1. **Illuminate.** The reader excites the sample so vitamin A fortificant in the oil emits fluorescence. The chip positions the sample window in the camera's field of view.
 2. **Capture.** The camera records a sequence of images. The software measures pixel intensity in the sample region, including the green and blue channels, and tracks how the signal changes over time.
 3. **Calibrate.** The reader uses a calibration built from known concentrations to interpret the fluorescence signal. For the wicking chip, I check the empty chip and unfortified oil first so that background from the strip and housing can be separated from the fortified-oil signal.
