@@ -15,7 +15,7 @@ layout: default
 
   {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
 
-  <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}">
+  <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.imagealt }}"{% if page.hero_image_position %} style="object-position: {{ page.hero_image_position | escape }}"{% endif %}>
 
   {{ content }}
 
