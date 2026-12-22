@@ -10,7 +10,7 @@ technologies:
 image: /assets/images/veinsense/catheter-cad.jpg
 imagealt: "Catheter CAD model showing the central fluid channel and four circumferential electrode seats"
 role: "I helped fabricate the four-electrode catheter prototype, troubleshoot the bioimpedance signal chain, and characterize PVA tissue phantoms for Cornell’s Biomedical Device Project Team."
-key_result: "Compared 9.1 and 10.5 wt% PVA phantoms using baseline impedance measurements."
+key_result: "Measured baseline impedance under no-flow conditions in two PVA tissue phantom formulations."
 ---
 
 ## The design challenge
