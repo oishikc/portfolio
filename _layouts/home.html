@@ -2,51 +2,46 @@
 layout: default
 ---
 
-<!-- The heading, the one-line introduction and the portrait are all taken from
-     _config.yml and from assets/images/profile-pic.jpg, so there is nothing to
-     edit in this file. Write your About Me text in index.md. -->
 <div class="hero">
   <div class="hero-text">
     <h1>{{ site.name }}</h1>
     <p class="lede">{{ site.description }}</p>
-    <p class="hero-links">
-      <a href="{{ "/projects/" | relative_url }}">See my work</a>
+    <div class="hero-links">
+      {% if site.projects.size > 0 %}
+        <a class="hero-primary" href="#selected-work">See my work <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+      {% else %}
+        <a class="hero-primary" href="{{ "/projects/" | relative_url }}">See my work</a>
+      {% endif %}
       <a href="{{ "/cv/" | relative_url }}">Read my CV</a>
-      <a href="https://www.linkedin.com/in/oishik-chakraborty-390b62241">LinkedIn</a>
-    </p>
+      <a href="https://www.linkedin.com/in/oishik-chakraborty-390b62241">LinkedIn <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+    </div>
   </div>
   <img class="hero-portrait" src="{{ "/assets/images/profile-pic.jpg" | relative_url }}"
-       alt="Portrait of {{ site.name }}">
+       alt="Portrait of {{ site.name }}" width="176" height="176">
 </div>
 
 {% if site.projects.size > 0 %}
-<section class="home-work">
-  <h2>Selected work</h2>
-  <div class="project-gallery">
-    {%- comment -%}
-      Three projects, newest first. Any project with `featured: true` in its front
-      matter comes first; the newest of the rest fill the remaining places.
+<section class="home-work" id="selected-work" aria-labelledby="selected-work-title">
+  <div class="work-heading">
+    <h2 id="selected-work-title">Selected work</h2>
+    <a href="{{ "/projects/" | relative_url }}">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+  </div>
 
-      The two tests below are opposites of one another on purpose, so that no
-      project can land in both lists and be shown twice. `where_exp` takes one
-      comparison and no `and`/`or`, which is why this is two filters.
-    {%- endcomment -%}
-    {% assign newest = site.projects | reverse %}
-    {% assign featured = newest | where_exp: "p", "p.featured == true" %}
-    {% assign rest = newest | where_exp: "p", "p.featured != true" %}
-    {% assign selected = featured | concat: rest | slice: 0, 3 %}
+  {% assign newest = site.projects | reverse %}
+  {% assign featured = newest | where_exp: "p", "p.featured == true" %}
+  {% assign rest = newest | where_exp: "p", "p.featured != true" %}
+  {% assign selected = featured | concat: rest | slice: 0, 3 %}
+  <div class="project-gallery home-gallery">
     {% for project in selected %}
-      {% include project-card.html project=project heading="h3" show_result=true %}
+      {% include project-card.html project=project heading="h3" show_result=true lead=forloop.first %}
     {% endfor %}
   </div>
-  <p class="more-link"><a href="{{ "/projects/" | relative_url }}">See all projects</a></p>
 </section>
 {% endif %}
 
-<!-- Whatever you write in index.md appears here, under the work. -->
 {% assign about = content | strip %}
 {% if about != "" %}
-<section class="home-about">
+<section class="home-about" aria-labelledby="about-me">
   {{ content }}
 </section>
 {% endif %}
