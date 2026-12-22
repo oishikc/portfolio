@@ -7,9 +7,10 @@ technologies:
   - Electromechanical assembly
   - Arduino C++
   - Materials testing
-image: /assets/images/uniaxial-tester/assembled-rig.jpg
+image: /assets/images/uniaxial-tester/assembled-rig-photo.webp
 imagealt: "Assembled uniaxial tensile tester with a printed frame, stepper motor, load cell, and wired electronics"
-image_position: "50% 30%"
+image_position: "50% 25%"
+hero_image_position: "50% 20%"
 ---
 
 **My role.** In a four-person biomechanics lab team, I worked across the build and test process. I printed and assembled parts of the tensile rig, wired the motor and force sensor, and worked with the Arduino C++ firmware used to calibrate the load cell, run the motor, and log test data. I also helped turn the measurements into stress–strain curves and compare the materials' response at different loading rates.
@@ -19,8 +20,8 @@ image_position: "50% 30%"
 The rig applies **uniaxial tension** by moving one clamp along a printed linear guide while the opposite clamp transfers force to a **5 kg load cell**. I assembled the printed base, guide track, slider, motor housing, drive gear, load-cell mount, and specimen clamps. The printed drive gear translates stepper rotation into linear travel. I checked that the slider moved freely and aligned the load cell and clamps with the direction of pull to reduce binding and off-axis loading.
 
 <figure class="my-4">
-  <a href="{{ '/assets/images/uniaxial-tester/component-diagram.png' | relative_url }}" aria-label="Open the full-size labeled breakdown of the tensile tester">
-    <img class="img-fluid rounded-3" src="{{ '/assets/images/uniaxial-tester/component-diagram.png' | relative_url }}" width="622" height="397" loading="lazy" alt="Labeled tensile tester components including the slider, specimen clamps, stepper motor and driver, load-cell housing, HX711, Arduino, and power supply">
+  <a href="{{ '/assets/images/uniaxial-tester/component-layout-original.png' | relative_url }}" aria-label="Open the full-size labeled breakdown of the tensile tester">
+    <img class="img-fluid d-block rounded-3" src="{{ '/assets/images/uniaxial-tester/component-layout-original.png' | relative_url }}" width="622" height="397" loading="lazy" alt="Labeled tensile tester components including the slider, specimen clamps, stepper motor and driver, load-cell housing, HX711, Arduino, and power supply">
   </a>
   <figcaption class="small mt-2">Mechanical and electrical component layout before final assembly.</figcaption>
 </figure>
@@ -35,10 +36,16 @@ The **28BYJ-48 stepper motor** runs through a driver board so the Arduino logic 
 | Stepper driver inputs | D8–D11 | Energize the motor coils in sequence |
 | Power and ground | 5 V supply and common ground | Power the amplifier and driver and provide a shared signal reference |
 
-<figure class="my-4" style="max-width: 30rem;">
-  <img class="img-fluid rounded-3 w-100" style="aspect-ratio: 4 / 3; object-fit: cover; object-position: center 60%;" src="{{ '/assets/images/uniaxial-tester/wired-electronics.jpg' | relative_url }}" width="850" height="1134" loading="lazy" alt="Top-down view of the wired test rig showing the Arduino, motor driver, and load-cell interface mounted on protoboard">
-  <figcaption class="small mt-2">Wired electronics in the assembled rig. The motor and load-cell leads route back to the control board.</figcaption>
-</figure>
+<div class="row g-3 my-4 align-items-start">
+  <figure class="col-12 col-sm-6 mb-0">
+    <img class="img-fluid w-100 rounded-3" style="aspect-ratio: 1; object-fit: cover; object-position: center 55%;" src="{{ '/assets/images/uniaxial-tester/wiring-top-view.webp' | relative_url }}" width="1320" height="1760" loading="lazy" alt="Overhead photo of the protoboard and the wired Arduino, stepper driver, and load-cell interface">
+    <figcaption class="small mt-2">Top view of the controller and sensor wiring.</figcaption>
+  </figure>
+  <figure class="col-12 col-sm-6 mb-0">
+    <img class="img-fluid w-100 rounded-3" style="aspect-ratio: 1; object-fit: cover; object-position: center 55%;" src="{{ '/assets/images/uniaxial-tester/wiring-angled-view.webp' | relative_url }}" width="1320" height="1760" loading="lazy" alt="Angled photo showing the motor and load-cell leads routed into the protoboard beside the printed frame">
+    <figcaption class="small mt-2">Motor and load-cell leads routed back to the control board.</figcaption>
+  </figure>
+</div>
 
 ## Arduino firmware and load-cell calibration
 
