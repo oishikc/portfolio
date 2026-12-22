@@ -8,9 +8,9 @@ technologies:
   - Fluid mechanics
 image: /assets/images/volusip/cup-body.webp
 imagealt: "CAD rendering of the VoluSip cup body with two handles and a threaded opening"
+role: "I contributed to the dispensing mechanism’s design criteria and engineering analysis, and evaluated regulatory and manufacturing considerations."
+key_result: "Sized a gravity-fed tipping bucket for a 5 mL sip and defined a 5 ± 1 mL bench-test acceptance range."
 ---
-
-**My role.** On a five-person biomedical engineering design team, I contributed to the design criteria and engineering analysis for the dispensing mechanism. I also evaluated the proposed regulatory pathway and helped model manufacturing costs and commercial feasibility.
 
 ## The design challenge
 

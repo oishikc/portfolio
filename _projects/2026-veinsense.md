@@ -9,9 +9,9 @@ technologies:
   - Bench testing
 image: /assets/images/veinsense/catheter-cad.jpg
 imagealt: "Catheter CAD model showing the central fluid channel and four circumferential electrode seats"
+role: "I helped fabricate the four-electrode catheter prototype, troubleshoot the bioimpedance signal chain, and characterize PVA tissue phantoms for Cornell’s Biomedical Device Project Team."
+key_result: "Compared 9.1 and 10.5 wt% PVA phantoms using baseline impedance measurements."
 ---
-
-**My role.** As an R&D member of Cornell's Biomedical Device Project Team, I helped fabricate the catheter sensor assembly, verify the impedance signal chain, and troubleshoot electrical faults. I also worked on **polyvinyl alcohol (PVA) formulation testing and tissue-phantom characterization** for the team's bench studies.
 
 ## The design challenge
 

@@ -9,9 +9,9 @@ technologies:
   - HPLC and SEM
 image: /assets/images/dartmouth-hydrogels/bottlebrush-architecture.jpg
 imagealt: "Diagram comparing terminal and branched bottlebrush architectures, with drug positioned either at the side-chain ends or closer to the backbone"
+role: "During my Dartmouth POWERED fellowship, I synthesized and characterized bottlebrush gels, measured drug release by HPLC, and earned Best Project Pitch at NH-INBRE."
+key_result: "At 48 hours, the terminal gel released 50% of its dexamethasone and the branched gel released 37% at the same polymer content."
 ---
-
-**My role.** As a Dartmouth POWERED research fellow in the Nguyen Group at Dartmouth Cancer Center, I synthesized and characterized bottlebrush polymer hydrogels and cryogels. I worked across formulation, mechanical testing, microscopy, and drug-release analysis. I presented the work at the NH-INBRE Annual Meeting and received **Best Project Pitch**.
 
 <dl class="row row-cols-1 row-cols-sm-3 g-3 my-4 pb-3 border-bottom" aria-label="Project highlights">
   <div class="col">

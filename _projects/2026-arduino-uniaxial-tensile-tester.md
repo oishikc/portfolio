@@ -11,9 +11,9 @@ image: /assets/images/uniaxial-tester/assembled-rig-photo.webp
 imagealt: "Assembled uniaxial tensile tester with a printed frame, stepper motor, load cell, and wired electronics"
 image_position: "50% 25%"
 hero_image_position: "50% 20%"
+role: "I printed and assembled rig components, wired the stepper motor and HX711 load cell, and worked on calibration, Arduino C++ control, and stress–strain analysis."
+key_result: "Rubber’s measured Young’s modulus increased from 1.45 to 2.73 MPa between the slowest and fastest settings."
 ---
-
-**My role.** In a four-person biomechanics lab team, I worked across the build and test process. I printed and assembled parts of the tensile rig, wired the motor and force sensor, and worked with the Arduino C++ firmware used to calibrate the load cell, run the motor, and log test data. I also helped turn the measurements into stress–strain curves and compare the materials' response at different loading rates.
 
 ## Mechanical design and 3D printing
 
