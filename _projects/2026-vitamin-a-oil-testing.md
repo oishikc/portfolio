@@ -10,9 +10,9 @@ technologies:
 image: /assets/images/vitamin-a/reader-camera-and-chip.jpg
 imagealt: "Photo of the vitamin A reader, with the camera above the sample area and the chip guide extending from the right"
 image_position: "50% 25%"
+role: "I designed and SLA-prototyped the capillary-driven sample chip in Cornell’s Erickson Lab, benchmarked the reader against HPLC, and worked on the Raspberry Pi and Arduino pilot."
+key_result: "±4% error in serial-dilution tests against HPLC."
 ---
-
-**My role.** As an undergraduate researcher in Cornell's Erickson Lab, I design and prototype the microfluidic sample chip for a portable vitamin A reader. The project aims to make fortification quality checks easier to perform in rural African settings. My work spans chip design, bench testing against a laboratory reference, and building the pilot devices.
 
 <dl class="row row-cols-1 row-cols-sm-3 g-3 my-4 pb-3 border-bottom" aria-label="Project milestones">
   <div class="col">

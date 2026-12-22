@@ -35,7 +35,7 @@ layout: default
     {% assign rest = newest | where_exp: "p", "p.featured != true" %}
     {% assign selected = featured | concat: rest | slice: 0, 3 %}
     {% for project in selected %}
-      {% include project-card.html project=project heading="h3" %}
+      {% include project-card.html project=project heading="h3" show_result=true %}
     {% endfor %}
   </div>
   <p class="more-link"><a href="{{ "/projects/" | relative_url }}">See all projects</a></p>

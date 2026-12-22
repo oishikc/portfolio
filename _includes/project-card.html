@@ -12,6 +12,9 @@ The year is taken from the start of the filename, so 2024-robot-arm.md shows 202
   <img src="{{ p.image | relative_url }}" alt="" loading="lazy"{% if p.image_position %} style="object-position: {{ p.image_position | escape }}"{% endif %}>
   <{{ hl }} class="card-title">{{ p.title }}</{{ hl }}>
   {%- if p.description %}<p class="card-desc">{{ p.description }}</p>{% endif -%}
+  {%- if include.show_result and p.key_result %}
+  <p class="card-desc"><strong>{{ p.key_result | escape }}</strong></p>
+  {%- endif %}
   <p class="card-meta">
     {%- if yearnum > 1900 %}{{ year }}{% endif -%}
     {%- if p.technologies %}{% if yearnum > 1900 %} &middot; {% endif %}{{ p.technologies | join: ", " }}{% endif -%}

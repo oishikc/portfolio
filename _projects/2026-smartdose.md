@@ -9,9 +9,9 @@ technologies:
   - EasyEDA
 image: /assets/images/smartdose/angled-cover.jpg
 imagealt: "Angled SmartDose CAD render showing the prescription vial, its strap-mounted attachments, and the blue electronics enclosure"
+role: "I designed the tool-free Fusion 360 mounts, prototyped four printed components, and developed the Arduino-based bottle-opening detector."
+key_result: "98% bottle-opening detection accuracy across 200 simulated cycles."
 ---
-
-**My role.** I worked with two teammates on Cornell's Biomedical Device Project Team. I designed the parametric mounts in Fusion 360, prototyped four 3D-printed components, and developed the Arduino-based bottle-opening detector.
 
 <dl class="row row-cols-1 row-cols-sm-3 g-3 my-4 pb-3 border-bottom" aria-label="Prototype results">
   <div class="col">

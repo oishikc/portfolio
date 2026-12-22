@@ -28,45 +28,44 @@ thermal-fluid systems and microfluidics, looking for research and internship opp
 
 ## Skills
 - **CAD & Design:** SolidWorks, Fusion 360, Parametric Modeling, Mechanical Assemblies, Engineering Drawings, GD&T, DFM/DFA  
-- **Simulation & Programming:** ANSYS Mechanical, COMSOL Multiphysics, FEA, MATLAB, Python, Microsoft Office  
+- **Simulation & Programming:** ANSYS Mechanical, COMSOL Multiphysics, FEA, MATLAB, Python, Arduino C++  
 - **Manufacturing & Quality:** FDM/SLA 3D Printing, Rapid Prototyping, Six Sigma, Tensile Testing, Root-Cause Analysis  
 - **Hardware & Testing:** Arduino, Raspberry Pi, EasyEDA, Sensor Integration, Oscilloscope, Digital Multimeter, DAQ  
 
 ---
 
-## Projects
-- **Portable Vitamin A Oil Fortification Device (Erickson Lab)**:  
-  *Point-of-need quality-control device for fortified oil in rural Africa*  
-  - Designed a capillary-driven sample chip in Fusion 360, prototyped by SLA printing, that normalizes oil volume and removes the pipetting step  
-  - Validated device accuracy against HPLC (±4% error) and built a 5-unit Raspberry Pi/Arduino pilot fleet  
-- **Tetrapolar Bioimpedance IV Catheter (CUBMD VeinSense)**:  
-  *IV catheter prototype that senses vein placement by bioimpedance*  
-  - Fabricating the prototype: copper-tape electrode rings on a 3D-printed flexible TPU shaft, polyimide flex-circuit lead routing, Arduino Uno firmware and Raspberry Pi data processing  
-  - Verified the signal chain and root-caused electrical faults with an oscilloscope, DMM, bench supply and signal generator  
-- **SmartDose Medication Reminder Device (CUBMD NME Project)**:  
-  *Medication reminder device for older adults*  
-  - Built an Arduino Nano sensing system (reed switch, magnet, real-time clock) with 98% bottle-opening detection accuracy over 200 simulated cycles  
-  - Designed modular PLA enclosures in Fusion 360 fitting 5+ prescription vial sizes, with installation in under 20 seconds  
-- **VoluSip: Controlled-Sip Drinking Cup for Dysphagia (BME 1310)**:  
-  *Passive liquid-pacing cup that doses a safe sip size*  
-  - Designed the cup in SolidWorks; sized a 1.94 mm orifice for 2.5 mL/s flow in a 3-chamber lid dosing 5 mL per sip  
-  - Eliminated fluid bypass across two failed iterations with an internal ramp and checkpoint wall  
+## Selected projects
+
+- [**Portable Vitamin A Testing for Fortified Cooking Oil**]({{ "/projects/2026-vitamin-a-oil-testing/" | relative_url }})  
+  Capillary-driven sample chip and camera-based fluorescence reader for field testing.
+- [**VeinSense**]({{ "/projects/2026-veinsense/" | relative_url }})  
+  Tetrapolar IV catheter prototype for investigating infiltration with bioimpedance.
+- [**SmartDose Medication Reminder Device**]({{ "/projects/2026-smartdose/" | relative_url }})  
+  Designed tool-free mounts that fit 5+ vial sizes in under 20 seconds. The Arduino-based detector achieved 98% accuracy over 200 simulated opening and closing cycles.
+- [**Bottlebrush Hydrogels for Local Drug Delivery**]({{ "/projects/2026-dartmouth-bottlebrush-hydrogels/" | relative_url }})  
+  Measured 50% dexamethasone release from the terminal gel and 37% from the branched gel after 48 hours at matched polymer content.
+- [**Arduino-Controlled Uniaxial Tensile Tester**]({{ "/projects/2026-arduino-uniaxial-tensile-tester/" | relative_url }})  
+  Printed and assembled rig components, wired the force measurement system, and worked on Arduino calibration, motion control, and serial logging. Measured Young’s modulus from stress–strain curves.
+- [**VoluSip Controlled-Sip Drinking Cup**]({{ "/projects/2025-volusip/" | relative_url }})  
+  Designed a passive dispensing concept targeting 5 mL per sip. Contributed to engineering analysis, regulatory planning, and manufacturing cost estimates.
 
 ---
 
 ## Work Experience
 - **Cornell University Biomedical Device Project Team (CUBMD), R&D Sub-team Member, VeinSense**  
-  August, 2026 to Present  
-  - Fabricating a tetrapolar bioimpedance-sensing IV catheter prototype: copper-tape electrode rings on a 3D-printed flexible TPU shaft, polyimide flex-circuit lead routing, PMod impedance analyzer front-end, Arduino Uno firmware and Raspberry Pi data processing  
-  - Verified the signal chain and root-caused electrical faults using an oscilloscope, DMM, bench supply and signal generator; documented results to guide design iterations; trained in PCB design (EasyEDA) and DFM  
+  August 2026 to present  
+  - Fabricated copper-tape ring electrodes for a flexible, 3D-printed TPU catheter shaft with polyimide flex routing. Helped integrate the impedance analyzer, Arduino Uno firmware, and Raspberry Pi data processing.  
+  - Compared 9.1 and 10.5 wt% PVA cryogel formulations and characterized tissue-mimicking phantoms using baseline impedance readings under no-flow conditions.  
+  - Verified the bioimpedance signal chain and isolated electrical faults using an oscilloscope, multimeter, bench supply, and signal generator.
 - **Erickson Lab, Cornell University, Undergraduate Researcher**  
-  July, 2026 to Present  
-  - Designing a capillary-driven sample chip in Fusion 360, prototyped via SLA printing, that normalizes oil volume and removes the pipetting step to cut user error, training burden and plastic waste  
-  - Validated device accuracy against HPLC using serial dilutions (±4% error); turned 12 customer discovery interviews with stakeholders into quality-control design requirements that shaped the next prototype  
+  July 2026 to present  
+  - Designed a capillary-driven sample chip in Fusion 360 and prototyped it with SLA printing to standardize oil volume and eliminate manual pipetting.  
+  - Benchmarked the reader against HPLC in serial-dilution tests (±4% error) and translated 12 stakeholder interviews into quality-control design requirements.  
+  - Building a five-unit Raspberry Pi and Arduino pilot fleet, benchmarking wireless options, and testing data retention through power interruptions.
 - **Dartmouth Cancer Center, Research Intern, Dartmouth POWERED Fellowship (Nguyen Group)**  
-  June, 2026 to August, 2026  
-  - Synthesized stimuli-responsive bottlebrush polymer hydrogel/cryogel scaffolds (6+ formulations); characterized viscoelastic moduli and crosslink density via rheometry against 4 commercial gels; imaged pore morphology by SEM  
-  - Quantified dexamethasone release via HPLC; won Best Project Pitch (1 of 20 fellows) at the NH-INBRE Annual Meeting (400+ attendees)  
+  June 2026 to August 2026  
+  - Synthesized 6+ bottlebrush gel formulations. Used rheometry to characterize viscoelastic properties against four commercial gels and SEM to examine pore structure.  
+  - Quantified dexamethasone release with HPLC and won Best Project Pitch at the NH-INBRE Annual Meeting. Contributed to EGFR-targeted polymer delivery research.
 - **Biofluidics Lab, Cornell University, Undergraduate Researcher**  
   February, 2026 to August, 2026  
   - Trained U-Net and Mask R-CNN models (Python/PyTorch) to segment 3D cell migration, cutting manual annotation time by 85%+  
