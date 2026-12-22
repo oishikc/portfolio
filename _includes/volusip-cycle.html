@@ -1,0 +1,97 @@
+<style>
+  .volusip-cycle { margin: 1.75rem 0; }
+  .volusip-cycle label { margin-left: .35rem; cursor: pointer; }
+  .volusip-cycle .cycle-diagram {
+    position: relative;
+    width: min(100%, 26rem);
+    height: 12rem;
+    margin: .75rem 0 .5rem;
+    overflow: hidden;
+    border: 1px solid #ccd9df;
+    border-radius: .65rem;
+    background: #f2f8fa;
+  }
+  .volusip-cycle .inlet, .volusip-cycle .spout {
+    position: absolute;
+    color: #203b45;
+    font-size: .8rem;
+    font-weight: 600;
+  }
+  .volusip-cycle .inlet { top: .8rem; left: 8%; }
+  .volusip-cycle .spout { bottom: .75rem; right: 5%; }
+  .volusip-cycle .bucket {
+    position: absolute;
+    top: 45%;
+    left: 29%;
+    width: 32%;
+    height: 35%;
+    overflow: hidden;
+    border: 3px solid #203b45;
+    border-top: 0;
+    border-radius: 0 0 .65rem .65rem;
+    transform-origin: 74% 58%;
+  }
+  .volusip-cycle .water, .volusip-cycle .inflow, .volusip-cycle .outflow {
+    position: absolute;
+    background: #2083a6;
+  }
+  .volusip-cycle .water { inset: 20% 0 0; transform: scaleY(.55); transform-origin: bottom; }
+  .volusip-cycle .pivot {
+    position: absolute;
+    top: 65%;
+    left: 52.7%;
+    width: .65rem;
+    height: .65rem;
+    border-radius: 50%;
+    background: #203b45;
+    transform: translate(-50%, -50%);
+  }
+  .volusip-cycle .inflow { top: 22%; left: 39%; width: .3rem; height: 24%; border-radius: 1rem; }
+  .volusip-cycle .outflow {
+    top: 47%;
+    left: 67%;
+    width: .3rem;
+    height: 33%;
+    border-radius: 1rem;
+    transform: rotate(-39deg);
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #play-volusip:checked ~ .cycle-diagram .bucket { animation: volusip-tip 4s infinite; }
+    #play-volusip:checked ~ .cycle-diagram .water { animation: volusip-fill 4s infinite; }
+    #play-volusip:checked ~ .cycle-diagram .inflow { animation: volusip-in 4s infinite; }
+    #play-volusip:checked ~ .cycle-diagram .outflow { animation: volusip-out 4s infinite; }
+    @keyframes volusip-tip {
+      0%, 55%, 90%, 100% { transform: rotate(0); }
+      68%, 76% { transform: rotate(68deg); }
+    }
+    @keyframes volusip-fill {
+      0%, 77%, 100% { transform: scaleY(0); }
+      55%, 60% { transform: scaleY(1); }
+    }
+    @keyframes volusip-in {
+      0%, 55%, 100% { opacity: 1; }
+      61%, 91% { opacity: 0; }
+    }
+    @keyframes volusip-out {
+      0%, 58%, 83%, 100% { opacity: 0; }
+      65%, 76% { opacity: 1; }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .volusip-cycle input, .volusip-cycle label { display: none; }
+  }
+</style>
+<figure class="volusip-cycle">
+  <input type="checkbox" id="play-volusip" aria-controls="volusip-cycle-diagram">
+  <label for="play-volusip">Animate the tipping bucket</label>
+  <div class="cycle-diagram" id="volusip-cycle-diagram" aria-hidden="true">
+    <span class="inlet">Reservoir inlet</span>
+    <span class="inflow"></span>
+    <div class="bucket"><div class="water"></div></div>
+    <span class="pivot"></span>
+    <span class="outflow"></span>
+    <span class="spout">To the spout</span>
+  </div>
+  <figcaption class="small">Concept illustration of the fill, tip, and reset cycle. The bucket rotates around the dark pivot. The animation uses illustrative timing.</figcaption>
+</figure>

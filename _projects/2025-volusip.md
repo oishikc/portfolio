@@ -22,6 +22,8 @@ For people with dysphagia, or difficulty swallowing, managing how much liquid ar
 2. A pivoting bucket fills to a set volume, then tips and releases the water toward the spout.
 3. The bucket resets and refills while the cup stays tilted. The mechanism runs on gravity.
 
+{% include volusip-cycle.html %}
+
 We sized the bucket for a **5 mL sip** and used a gravity-flow estimate to size the opening for a **roughly two-second refill at maximum fill**. Because the driving pressure falls as the reservoir empties, fill level is a variable the design would need to account for in bench testing.
 
 ![Exploded CAD view of the lid showing the conical tipping bucket between two chamber plates]({{ '/assets/images/volusip/tipping-mechanism.webp' | relative_url }})

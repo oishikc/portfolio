@@ -20,11 +20,11 @@ key_result: "98% bottle-opening detection accuracy across 200 simulated cycles."
   </div>
   <div class="col">
     <dt class="fs-3">5+ vial sizes</dt>
-    <dd class="mb-0">Fit with tool-free installation in under 20 seconds</dd>
+    <dd class="mb-0">Fit checks across vial sizes, with a reported tool-free install time under 20 seconds</dd>
   </div>
   <div class="col">
     <dt class="fs-3">25% less material</dt>
-    <dd class="mb-0">Across four iterated FDM components, with a 95% print success rate</dd>
+    <dd class="mb-0">Reported across four FDM components, with 95% print success</dd>
   </div>
 </dl>
 
@@ -64,8 +64,18 @@ Our **EasyEDA** board layout documents the Arduino connections for the sensor, c
   <figcaption class="small mt-2">The EasyEDA board layout shows the Arduino footprint and connections for the sensor, real-time clock, LED, and buzzer.</figcaption>
 </figure>
 
+## Bench results and physical validation
+
+I recorded **98% bottle-opening detection accuracy over 200 simulated open/close cycles**. The available test summary does not specify how the cap-state changes were generated. To verify the hardware on a vial, I would pair each observed cap action with the Arduino log and tally correct detections, missed openings, and false triggers. A software-input test can separately check the event-classification code.
+
+I would document the three mechanical figures alongside the prototype build log using these checks:
+
+- **25% material savings.** Compare the initial and final mass of the same four FDM parts, using either slicer estimates or weighed parts consistently. Divide the mass saved by the initial mass.
+- **95% print success.** Count usable parts over all print attempts, using fit and visible warping as acceptance criteria.
+- **Under 20 seconds to install.** Time from loose parts to working alignment across the supported vial sizes and report the trial count, median, and slowest install.
+
 ## What I would test next
 
-The simulated open and close cycles established a baseline for detection accuracy. The next test would measure **rotational false positives** across different vial designs. A threaded cap can carry the magnet out of range before the cap comes off. I would vary the rotation angle, magnet-to-sensor gap, and strap alignment, then count false positives separately from missed openings. I would also check that the mounts preserve normal child-resistant cap operation.
+The next test would measure **rotational false positives** across different vial designs. A threaded cap can carry the magnet out of range before the cap comes off. I would vary the rotation angle, magnet-to-sensor gap, and strap alignment, then count false positives separately from missed openings. I would also check that the mounts preserve normal child-resistant cap operation.
 
 For the rechargeable build, the design targets were **seven days per charge** and **under $65 in prototype materials**. I would measure current draw in idle, alert, and logging states and run a discharge test to see whether the power system could meet the endurance target.

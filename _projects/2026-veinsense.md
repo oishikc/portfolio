@@ -38,7 +38,17 @@ The bench setup used an AD5933 impedance analyzer front end, Arduino Uno firmwar
 
 To test the setup on the bench, our team built tissue phantoms, or physical models that mimic aspects of tissue. We used molded PVA cryogel around an alginate model vessel.
 
-I helped compare **two PVA formulations, 9.1 and 10.5 wt% PVA**, and characterize them with preliminary impedance measurements. These trials were run without fluid flow to establish a baseline. Repeat readings varied in one formulation, which highlighted the need to control probe placement and verify measurement repeatability before running a controlled infiltration test.
+I helped compare **two PVA formulations, 9.1 and 10.5 wt% PVA**, and characterize them with preliminary impedance measurements. These preliminary readings were collected without fluid flow.
+
+| PVA formulation | Probe angle from surface normal | Recorded impedance |
+| --- | ---: | ---: |
+| 9.1 wt% | Unrecorded | 9.59067 kΩ |
+| 9.1 wt% | Unrecorded | 0.13174 kΩ |
+| 10.5 wt% | 30° | 9.57557 kΩ |
+| 10.5 wt% | 30° | 9.58242 kΩ |
+| 10.5 wt% | 0° | 9.70327 kΩ |
+
+The team recorded a large discrepancy between the two 9.1 wt% readings. These are individual bench readings, so the next step was to verify measurement repeatability at a fixed probe angle and placement before comparing formulations or running a controlled infiltration test.
 
 <div class="row g-3 my-4 align-items-start">
   <figure class="col-12 col-sm-6 mb-0">

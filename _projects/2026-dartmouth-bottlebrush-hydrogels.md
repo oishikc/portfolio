@@ -10,7 +10,7 @@ technologies:
 image: /assets/images/dartmouth-hydrogels/bottlebrush-architecture.jpg
 imagealt: "Diagram comparing terminal and branched bottlebrush architectures, with drug positioned either at the side-chain ends or closer to the backbone"
 role: "During my Dartmouth POWERED fellowship, I synthesized and characterized bottlebrush gels, measured drug release by HPLC, and earned Best Project Pitch at NH-INBRE."
-key_result: "At 48 hours, the terminal gel released 50% of its dexamethasone and the branched gel released 37% at the same polymer content."
+key_result: "At 48 hours, mean dexamethasone release was 50% for terminal gels and 37% for branched gels at 10% polymer content (n = 2 per group)."
 ---
 
 <dl class="row row-cols-1 row-cols-sm-3 g-3 my-4 pb-3 border-bottom" aria-label="Project highlights">
@@ -24,7 +24,7 @@ key_result: "At 48 hours, the terminal gel released 50% of its dexamethasone and
   </div>
   <div class="col">
     <dt class="fs-3">50% vs. 37%</dt>
-    <dd class="mb-0">Dexamethasone released at 48 hours from terminal and branched gels at the same polymer content</dd>
+    <dd class="mb-0">Mean dexamethasone release at 48 hours, terminal vs. branched at 10% polymer content (n = 2 per group)</dd>
   </div>
 </dl>
 
@@ -51,14 +51,14 @@ I developed at least six gel formulations and used **rheometry** to characterize
 
 ## What the release assays showed
 
-In the commercial-gel screen, I used bovine serum albumin (BSA) as a model protein. The four gels released **32% to 66%** of the loaded protein by 48 hours, showing how strongly the gel formulation affected release in that assay.
+In the commercial-gel screen, I used bovine serum albumin (BSA) as a model protein. The four formulations, tested in triplicate, released **32% to 66%** of the loaded protein by 48 hours, showing how strongly the gel formulation affected release in that assay.
 
 <figure class="my-4" style="max-width: 30rem;">
   <img class="img-fluid rounded-3" src="{{ '/assets/images/dartmouth-hydrogels/protein-assay-plate.jpg' | relative_url }}" width="828" height="565" loading="lazy" alt="Purple 96-well assay plate used to quantify protein released from hydrogel samples">
   <figcaption class="small mt-2">The colorimetric assay plate used to quantify model protein released from the commercial gels.</figcaption>
 </figure>
 
-I used **high-performance liquid chromatography (HPLC)** to quantify dexamethasone release from the bottlebrush gels. At 10% polymer content, the terminal gel released **50%** by 48 hours, compared with **37%** for the branched gel. An exploratory 5% terminal formulation released **56%** by 48 hours. These bench results helped identify drug placement and polymer content as design variables for follow-up testing.
+I used **high-performance liquid chromatography (HPLC)** to quantify dexamethasone release from the bottlebrush gels. At **10% mass/volume**, mean cumulative release at 48 hours was **50% for terminal gels (n = 2)** and **37% for branched gels (n = 2)**. The poster reports group means for the release curves, and replicate-level variability was unavailable for this comparison. A single exploratory 5% terminal gel released **56%** by 48 hours. These bench results helped identify drug placement and polymer content as design variables for follow-up testing.
 
 <figure class="my-4">
   <a href="{{ '/assets/images/dartmouth-hydrogels/dexamethasone-release.jpg' | relative_url }}" aria-label="Open the full-size HPLC and dexamethasone release plots">

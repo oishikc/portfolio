@@ -11,7 +11,7 @@ image: /assets/images/vitamin-a/reader-camera-and-chip.jpg
 imagealt: "Photo of the vitamin A reader, with the camera above the sample area and the chip guide extending from the right"
 image_position: "50% 25%"
 role: "I designed and SLA-prototyped the capillary-driven sample chip in Cornell’s Erickson Lab, benchmarked the reader against HPLC, and worked on the Raspberry Pi and Arduino pilot."
-key_result: "±4% error in serial-dilution tests against HPLC."
+key_result: "The existing fluorescence reader showed ±4% error against HPLC in serial-dilution tests."
 ---
 
 <dl class="row row-cols-1 row-cols-sm-3 g-3 my-4 pb-3 border-bottom" aria-label="Project milestones">
@@ -71,6 +71,6 @@ I screened **six porous substrates** using 50 µL of fortified coconut oil and f
 
 ## Validation and pilot build
 
-I compared the reader with **high-performance liquid chromatography (HPLC)** using a serial dilution series and measured **±4% error** in those tests. That result is for the reader comparison. The wicking chip has its own checks for sample delivery, camera alignment, and background fluorescence as the design moves beyond the existing well chip.
+I benchmarked the existing fluorescence reader against **high-performance liquid chromatography (HPLC)** in a serial dilution series and measured **±4% error** in that comparison. For the new wicking chip, I focused on sample delivery, camera alignment, and background fluorescence.
 
 I turned findings from **12 customer-discovery interviews** into quality-control requirements that shaped the next prototype. I'm also building a **five-unit Raspberry Pi and Arduino pilot fleet**, benchmarking wireless options, and testing whether the units retain data reliably when power is interrupted.
