@@ -11,7 +11,7 @@ layout: default
        alt="Portrait of {{ site.name }}" width="176" height="176">
   <div class="hero-links">
     {% if site.projects.size > 0 %}
-      <a class="hero-primary" href="#selected-work">See my work <i class="bi bi-arrow-down" aria-hidden="true"></i></a>
+      <a class="hero-primary" href="#selected-work">See my work</a>
     {% else %}
       <a class="hero-primary" href="{{ "/projects/" | relative_url }}">See my work</a>
     {% endif %}
@@ -24,7 +24,7 @@ layout: default
 <section class="home-work" id="selected-work" aria-labelledby="selected-work-title">
   <div class="work-heading">
     <h2 id="selected-work-title">Selected work</h2>
-    <a href="{{ "/projects/" | relative_url }}">All projects <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+    <a href="{{ "/projects/" | relative_url }}">All projects</a>
   </div>
 
   {% assign newest = site.projects | reverse %}

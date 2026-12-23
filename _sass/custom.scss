@@ -7,16 +7,16 @@
 // ---------------------------------------------------------------------------
 
 // light — the default
-$bg:      #fbfaf9;   // the page itself
+$bg:      #ffffff;   // the page itself
 $surface: #ffffff;   // anything sitting on top of the page
-$ink:     #1a1a19;   // body text and headings
-$muted:   #6b6963;   // quieter text: dates, tools, captions
-$line:    #e3e0da;   // hairlines, under the header and between projects
-$accent:  #9d1c20;   // the one highlight colour: links, and the page you are on
+$ink:     #241a1e;   // body text and headings
+$muted:   #62565b;   // quieter text: dates, tools, captions
+$line:    #e7d8dc;   // hairlines, under the header and between projects
+$accent:  #a20f34;   // links and selected controls
 
 // The hamburger menu button is drawn as a picture, so its colour has to be
 // written out separately. %23 is how a "#" is written inside a picture address.
-$menu-icon: '%231a1a19';
+$menu-icon: '%23241a1e';
 
 @if $color_scheme == 'dark' {
   $bg: #14161a;  $surface: #1b1e24;  $ink: #e8e9ec;
@@ -30,6 +30,11 @@ $menu-icon: '%231a1a19';
   $muted: #736354;  $line: #e8ded0;  $accent: #8a4b2a;
 }
 
+$tint: mix($accent, $surface, 5%);
+$hero-bg: mix($accent, #2c0e17, 74%);
+@if $color_scheme == 'dark' { $hero-bg: mix($accent, #2c0e17, 38%); }
+$hero-white: #fff;
+
 // Spacing. Everything on the page is spaced with one of these six values, which
 // is what keeps the gaps looking deliberate rather than picked one at a time.
 $s-1: .5rem;  $s-2: .75rem;  $s-3: 1rem;  $s-4: 1.5rem;  $s-5: 2.5rem;  $s-6: 4rem;
@@ -38,8 +43,8 @@ $s-1: .5rem;  $s-2: .75rem;  $s-3: 1rem;  $s-4: 1.5rem;  $s-5: 2.5rem;  $s-6: 4r
 // one of them does not arrive, the browser uses the next name in the list, so
 // the page keeps its shape either way.
 //
-// $font-head is only for the big things: your name, and the title of a page or
-// a project. Everything else, smaller headings included, is $font-body.
+// $font-head is for page and project titles. The homepage opening and smaller
+// headings use $font-body.
 $font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
 $font-head: 'Merriweather', Georgia, 'Times New Roman', serif;
 $font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
@@ -108,9 +113,7 @@ main a { color: $accent; }
 // the one place this design borrows from an engineering drawing.
 .card-meta {
   font-family: $font-mono;
-  font-size: .6875rem;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font-size: .75rem;
   color: $muted;
   margin: 0;
 }
@@ -181,9 +184,9 @@ header {
   font-weight: 600;
   font-size: 1.0625rem;
   letter-spacing: -.01em;
-  color: $ink;
+  color: $accent;
 
-  &:hover, &:focus { color: $ink; }
+  &:hover, &:focus { color: $accent; }
 }
 
 .navbar-nav { gap: $s-4; }
@@ -191,7 +194,10 @@ header {
 .nav-link { padding-inline: 0 !important; }
 
 // The page you are on is marked with a line under it, not only a colour.
-.nav-link.active { box-shadow: inset 0 -2px 0 $accent; }
+.navbar .nav-link.active {
+  color: $accent;
+  box-shadow: inset 0 -2px 0 $accent;
+}
 
 .navbar-toggler-icon {
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='#{$menu-icon}' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
@@ -205,8 +211,8 @@ main {
 .container { max-width: $measure; }
 
 .site-footer {
-  border-top: 1px solid $line;
-  color: $muted;
+  background: $hero-bg;
+  color: $hero-white;
   font-size: .875rem;
   padding: $s-4 0;
 }
@@ -233,24 +239,32 @@ main {
   grid-template-columns: minmax(0, 1fr) auto;
   grid-template-areas: "intro portrait" "links portrait";
   align-items: center;
-  gap: $s-4 clamp(1rem, 4vw, 3rem);
-  padding: clamp(1.25rem, 4.3vw, 3.25rem);
-  border: 1px solid $line;
-  border-radius: 1.25rem;
-  background: linear-gradient(115deg, $surface 42%, mix($accent, $surface, 7%));
-  margin-bottom: $s-5;
+  gap: $s-4 clamp(1rem, 5vw, 4rem);
+  padding: clamp(1.25rem, 4.6vw, 4rem);
+  border-radius: .75rem;
+  background: $hero-bg;
+  color: $hero-white;
+  margin-bottom: clamp(2rem, 4.5vw, 4rem);
 }
 
 .hero-text { grid-area: intro; }
 
 .hero h1 {
-  font-size: clamp(2rem, 5.2vw, 4.45rem);
-  letter-spacing: -.05em;
+  font-family: $font-body;
+  font-size: clamp(2.65rem, 7.25vw, 6.25rem);
+  font-weight: 650;
+  line-height: .94;
+  letter-spacing: -.065em;
+  max-width: 11ch;
   margin: 0;
-  text-wrap: unset;
+  text-wrap: balance;
 }
 
-.hero .lede { margin: $s-2 0 0; }
+.hero .lede {
+  max-width: 34ch;
+  margin: $s-3 0 0;
+  color: mix($hero-white, $hero-bg, 88%);
+}
 
 .hero-links {
   grid-area: links;
@@ -265,6 +279,7 @@ main {
   align-items: center;
   gap: .25rem;
   min-height: 2.75rem;
+  color: $hero-white;
   font-size: .9375rem;
   font-weight: 600;
   text-underline-offset: .24em;
@@ -275,22 +290,21 @@ main {
   align-items: center;
   gap: .5rem;
   padding: .58rem .9rem;
-  color: $bg;
-  background: $accent;
-  border-radius: .55rem;
+  color: $hero-bg;
+  background: $hero-white;
+  border-radius: .35rem;
   text-decoration: none;
 }
 
-.hero-links .hero-primary:hover { background: mix($accent, $ink, 80%); }
+.hero-links .hero-primary:hover { background: mix($hero-white, $hero-bg, 91%); }
+.hero-links a:focus-visible { outline: 3px solid $hero-white; outline-offset: 3px; }
 
 .hero-portrait {
   grid-area: portrait;
-  width: clamp(5rem, 16vw, 11rem);
+  width: clamp(7rem, 20vw, 15.5rem);
   aspect-ratio: 1;
-  border: .32rem solid $surface;
-  border-radius: 50%;
+  border-radius: .35rem;
   object-fit: cover;
-  box-shadow: 0 .5rem 1.2rem rgba($ink, .11);
 }
 
 .home-work, .project-body h2[id] { scroll-margin-top: 5rem; }
@@ -306,9 +320,8 @@ main {
 
 .work-heading h2,
 .home-about h2 {
-  font-family: $font-head;
-  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
-  font-weight: 500;
+  font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+  font-weight: 650;
   margin: 0;
 }
 
@@ -327,7 +340,7 @@ main {
   flex-direction: column;
   min-width: 0;
   border: 1px solid $line;
-  border-radius: .9rem;
+  border-radius: .6rem;
   background: $surface;
   color: $ink;
   text-decoration: none;
@@ -343,7 +356,7 @@ main {
 
 .card-media {
   overflow: hidden;
-  border-radius: .88rem .88rem 0 0;
+  border-radius: .57rem .57rem 0 0;
   background: mix($line, $surface, 40%);
   aspect-ratio: 16 / 9;
 }
@@ -406,33 +419,40 @@ main {
   color: $accent;
   font-size: .9rem;
   font-weight: 700;
+  text-underline-offset: .22em;
 }
+
+.project-card:hover .card-cta,
+.project-card:focus-visible .card-cta { text-decoration: underline; }
 
 .project-card-lead {
   grid-column: 1 / -1;
   display: grid;
-  grid-template-columns: 1.12fr 1fr;
+  grid-template-columns: 1.2fr 1fr;
+  background: $tint;
 }
 
 .project-card-lead .card-media {
   position: relative;
   min-height: 15rem;
   aspect-ratio: auto;
-  border-radius: .88rem 0 0 .88rem;
+  border-radius: .57rem 0 0 .57rem;
 }
 
 .project-card-lead .card-media img { position: absolute; inset: 0; }
 .project-card-lead .card-copy { padding: clamp(1.25rem, 3.4vw, 2.25rem); }
-.project-card-lead .card-title { font-size: clamp(1.4rem, 2.5vw, 2rem); }
+.project-card-lead .card-title { font-size: clamp(1.5rem, 2.9vw, 2.4rem); }
 
 .home-about {
-  border-top: 1px solid $line;
   margin-top: $s-5;
-  padding-top: $s-5;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  background: $tint;
+  border-radius: .6rem;
 }
 
 .home-about > * { max-width: $measure; }
 .home-about h2 { margin-bottom: $s-3; }
+.home-about p:last-child { margin-bottom: 0; }
 
 // ---------------------------------------------------------------------------
 //  A single project page
@@ -455,6 +475,10 @@ main {
 .project-highlights > div { padding: .85rem 1.15rem; }
 .project-highlights > div:only-child { grid-column: 1 / -1; }
 .project-highlights > div + div { border-left: 1px solid $line; }
+.project-highlights .project-result {
+  background: $tint;
+  border-radius: 0 .7rem .7rem 0;
+}
 .project-highlights dt { color: $accent; font-size: .83rem; margin-bottom: .25rem; }
 .project-highlights dd { margin: 0; font-size: .95rem; line-height: 1.55; }
 
@@ -536,7 +560,6 @@ main {
   pointer-events: none;
 }
 
-.hero-links a:focus-visible,
 .project-card:focus-visible,
 .project a:focus-visible,
 .image-viewer :focus-visible {
@@ -649,6 +672,20 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   transform: translateX(-50%);
 }
 
+.cv-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .45rem .85rem;
+  background: $hero-bg;
+  color: $hero-white;
+  border-radius: .35rem;
+  font-weight: 650;
+  text-underline-offset: .2em;
+}
+
+.cv-download:hover { color: $hero-white; background: mix($hero-bg, #000, 85%); }
+
 // ---------------------------------------------------------------------------
 //  Small screens, printing, and reduced motion
 // ---------------------------------------------------------------------------
@@ -659,20 +696,21 @@ body:has(.image-viewer[open]) { overflow: hidden; }
 
 @media (max-width: 576px) {
   main { padding-top: $s-4; }
-  .hero { grid-template-areas: "intro portrait" "links links"; gap: .75rem; padding: 1rem; }
-  .hero h1 { font-size: clamp(1.75rem, 7.2vw, 2.35rem); }
-  .hero .lede { font-size: 1rem; }
+  .hero { grid-template-areas: "intro portrait" "links links"; gap: $s-3 .6rem; padding: 1.15rem; }
+  .hero h1 { font-size: clamp(1.9rem, 8.7vw, 3.3rem); }
+  .hero .lede { font-size: 1rem; margin-top: $s-2; }
   .hero-links { gap: .25rem .65rem; }
   .hero-links a { font-size: .875rem; }
   .hero-links .hero-primary { padding: .45rem .65rem; }
-  .hero-portrait { width: clamp(3.25rem, 16vw, 5rem); align-self: start; }
+  .hero-portrait { width: clamp(3rem, 15vw, 5rem); align-self: start; }
   .project-gallery, .home-gallery, .project-card-lead, .project-highlights { grid-template-columns: minmax(0, 1fr); }
   .project-card-lead .card-media {
     min-height: 0;
     aspect-ratio: 2 / 1;
-    border-radius: .88rem .88rem 0 0;
+    border-radius: .57rem .57rem 0 0;
   }
   .project-highlights > div + div { border-left: 0; border-top: 1px solid $line; }
+  .project-highlights .project-result { border-radius: 0 0 .7rem .7rem; }
   .project-hero { aspect-ratio: 4 / 3; }
 
   .inline-image, .inline-image-l, .inline-image-r {
@@ -702,6 +740,7 @@ body:has(.image-viewer[open]) { overflow: hidden; }
     transform: none;
   }
   a { color: #000; }
+  .cv-download { color: #000; background: transparent; padding: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
