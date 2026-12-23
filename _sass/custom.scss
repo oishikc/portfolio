@@ -43,11 +43,9 @@ $s-1: .5rem;  $s-2: .75rem;  $s-3: 1rem;  $s-4: 1.5rem;  $s-5: 2.5rem;  $s-6: 4r
 // one of them does not arrive, the browser uses the next name in the list, so
 // the page keeps its shape either way.
 //
-// $font-head is for page and project titles. The homepage opening and smaller
-// headings use $font-body.
-$font-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-$font-head: 'Merriweather', Georgia, 'Times New Roman', serif;
-$font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+// Use the serif for display titles and the sans for longer reading and controls.
+$font-body: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$font-head: 'Source Serif 4', Georgia, 'Times New Roman', serif;
 
 // The width of the reading column. Widen it here if you want longer lines.
 $measure: 40rem;
@@ -109,11 +107,10 @@ main a { color: $accent; }
   line-height: 1.5;
 }
 
-// Dates and tool names. Small, spaced out, and in the typewriter font, which is
-// the one place this design borrows from an engineering drawing.
+// Dates and tools stay readable at a smaller scale.
 .card-meta {
-  font-family: $font-mono;
-  font-size: .75rem;
+  font-size: .875rem;
+  font-weight: 600;
   color: $muted;
   margin: 0;
 }
@@ -227,7 +224,9 @@ main {
 .home-about,
 .gallery-container,
 .project-cover,
-.project-intro {
+.project-intro,
+.project-highlights,
+.project-jump {
   width: min(#{$wide}, 92vw);
   position: relative;
   left: 50%;
@@ -240,22 +239,25 @@ main {
   grid-template-areas: "intro portrait" "links portrait";
   align-items: center;
   gap: $s-4 clamp(1rem, 5vw, 4rem);
+  margin-bottom: clamp(2rem, 4.5vw, 4rem);
+}
+
+.hero,
+.project-intro {
   padding: clamp(1.25rem, 4.6vw, 4rem);
   border-radius: .75rem;
   background: $hero-bg;
   color: $hero-white;
-  margin-bottom: clamp(2rem, 4.5vw, 4rem);
 }
 
 .hero-text { grid-area: intro; }
 
 .hero h1 {
-  font-family: $font-body;
-  font-size: clamp(2.65rem, 7.25vw, 6.25rem);
-  font-weight: 650;
-  line-height: .94;
-  letter-spacing: -.065em;
-  max-width: 11ch;
+  font-size: clamp(2.5rem, 6.7vw, 5.75rem);
+  font-weight: 600;
+  line-height: .98;
+  letter-spacing: -.04em;
+  max-width: 12ch;
   margin: 0;
   text-wrap: balance;
 }
@@ -263,8 +265,11 @@ main {
 .hero .lede {
   max-width: 34ch;
   margin: $s-3 0 0;
-  color: mix($hero-white, $hero-bg, 88%);
 }
+
+.hero .lede,
+.project-intro .lede,
+.project-intro .card-meta { color: mix($hero-white, $hero-bg, 88%); }
 
 .hero-links {
   grid-area: links;
@@ -344,7 +349,6 @@ main {
   background: $surface;
   color: $ink;
   text-decoration: none;
-  transition: border-color .18s ease, box-shadow .18s ease;
 }
 
 .project-card:hover,
@@ -366,13 +370,19 @@ main {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .25s ease;
 }
 
 .card-media-contained img { object-fit: contain; }
 
-@media (hover: hover) {
-  .project-card:hover .card-media:not(.card-media-contained) img { transform: scale(1.035); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .project-card {
+    transition: transform .2s ease-out, box-shadow .2s ease-out, border-color .2s ease-out;
+  }
+
+  .card-media img { transition: transform .3s ease-out; }
+
+  .project-card:hover { transform: translateY(-3px); }
+  .project-card:hover .card-media:not(.card-media-contained) img { transform: scale(1.025); }
 }
 
 .card-copy {
@@ -387,6 +397,8 @@ main {
 .card-copy > * { margin: 0; }
 
 .card-copy .card-title {
+  font-family: $font-head;
+  font-weight: 600;
   font-size: clamp(1.125rem, 1.7vw, 1.38rem);
   line-height: 1.25;
   text-wrap: unset;
@@ -458,10 +470,18 @@ main {
 //  A single project page
 // ---------------------------------------------------------------------------
 
-.project-intro { width: min(54rem, 92vw); }
+.project-intro { margin-bottom: $s-3; }
 .project-intro .card-meta { margin-bottom: $s-2; }
-.project-intro h1 { font-size: clamp(2rem, 4.4vw, 3.25rem); margin-bottom: $s-2; text-wrap: unset; }
-.project-intro .lede { max-width: 66ch; margin-bottom: $s-4; }
+
+.project-intro h1 {
+  max-width: 27ch;
+  font-size: clamp(2rem, 4.6vw, 3.65rem);
+  font-weight: 600;
+  line-height: 1.05;
+  margin-bottom: $s-2;
+}
+
+.project-intro .lede { max-width: 60ch; margin-bottom: 0; }
 
 .project-highlights {
   display: grid;
@@ -472,13 +492,14 @@ main {
   margin-bottom: $s-4;
 }
 
-.project-highlights > div { padding: .85rem 1.15rem; }
+.project-highlights > div { padding: $s-3 clamp(1rem, 2.5vw, 2rem); }
 .project-highlights > div:only-child { grid-column: 1 / -1; }
 .project-highlights > div + div { border-left: 1px solid $line; }
 .project-highlights .project-result {
   background: $tint;
   border-radius: 0 .7rem .7rem 0;
 }
+.project-highlights .project-result:only-child { border-radius: .7rem; }
 .project-highlights dt { color: $accent; font-size: .83rem; margin-bottom: .25rem; }
 .project-highlights dd { margin: 0; font-size: .95rem; line-height: 1.55; }
 
@@ -488,7 +509,7 @@ main {
 .project-hero {
   display: block;
   width: 100%;
-  aspect-ratio: 2.25 / 1;
+  aspect-ratio: 2 / 1;
   object-fit: cover;
   border-radius: .9rem;
   background: $surface;
@@ -499,13 +520,7 @@ main {
   background: mix($line, $surface, 40%);
 }
 
-.project-jump {
-  width: min(54rem, 92vw);
-  position: relative;
-  left: 50%;
-  transform: translateX(-50%);
-  margin-bottom: $s-4;
-}
+.project-jump { margin-bottom: $s-4; }
 
 .project-jump p { font-size: .9rem; font-weight: 700; margin-bottom: .45rem; }
 
@@ -526,7 +541,7 @@ main {
   padding: .4rem .75rem;
   border: 1px solid $line;
   border-radius: .5rem;
-  background: $surface;
+  background: $tint;
   text-underline-offset: .22em;
 }
 
@@ -697,7 +712,10 @@ body:has(.image-viewer[open]) { overflow: hidden; }
 @media (max-width: 576px) {
   main { padding-top: $s-4; }
   .hero { grid-template-areas: "intro portrait" "links links"; gap: $s-3 .6rem; padding: 1.15rem; }
-  .hero h1 { font-size: clamp(1.9rem, 8.7vw, 3.3rem); }
+  .hero h1 { font-size: clamp(1.8rem, 8.4vw, 3.1rem); }
+  .project-intro { padding: 1.15rem; }
+  .project-intro h1 { text-wrap: pretty; }
+  .project-intro .lede { font-size: 1.0625rem; }
   .hero .lede { font-size: 1rem; margin-top: $s-2; }
   .hero-links { gap: .25rem .65rem; }
   .hero-links a { font-size: .875rem; }
@@ -741,6 +759,8 @@ body:has(.image-viewer[open]) { overflow: hidden; }
   }
   a { color: #000; }
   .cv-download { color: #000; background: transparent; padding: 0; }
+  .project-intro { background: transparent; }
+  .project-intro, .project-intro .lede, .project-intro .card-meta { color: #000; }
 }
 
 @media (prefers-reduced-motion: reduce) {

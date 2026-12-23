@@ -13,18 +13,18 @@ layout: default
     </p>
     <h1>{{ page.title }}</h1>
     {% if page.description %}<p class="lede">{{ page.description }}</p>{% endif %}
-
-    {% if page.role or page.key_result %}
-      <dl class="project-highlights">
-        {% if page.role %}
-          <div><dt>My role</dt><dd>{{ page.role | escape }}</dd></div>
-        {% endif %}
-        {% if page.key_result %}
-          <div class="project-result"><dt>Key result</dt><dd>{{ page.key_result | escape }}</dd></div>
-        {% endif %}
-      </dl>
-    {% endif %}
   </div>
+
+  {% if page.role or page.key_result %}
+    <dl class="project-highlights">
+      {% if page.role %}
+        <div><dt>My role</dt><dd>{{ page.role | escape }}</dd></div>
+      {% endif %}
+      {% if page.key_result %}
+        <div class="project-result"><dt>Key result</dt><dd>{{ page.key_result | escape }}</dd></div>
+      {% endif %}
+    </dl>
+  {% endif %}
 
   <nav class="project-jump" aria-label="On this page" hidden>
     <p>On this page</p>
