@@ -7,6 +7,7 @@ technologies:
   - CAD
   - Fluid mechanics
 image: /assets/images/volusip/cup-body.webp
+image_fit: contain
 imagealt: "CAD rendering of the VoluSip cup body with two handles and a threaded opening"
 role: "I contributed to the dispensing mechanism’s design criteria and engineering analysis, and evaluated regulatory and manufacturing considerations."
 key_result: "Sized a gravity-fed tipping bucket for a 5 mL sip and defined a 5 ± 1 mL bench-test acceptance range."

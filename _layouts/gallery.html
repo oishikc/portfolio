@@ -10,7 +10,7 @@ layout: default
   <div class="project-gallery">
     {% assign newest = site.projects | reverse %}
     {% for project in newest %}
-      {% include project-card.html project=project %}
+      {% include project-card.html project=project show_result=true %}
     {% endfor %}
   </div>
 </div>

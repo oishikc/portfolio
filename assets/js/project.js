@@ -16,6 +16,10 @@ if (sectionNav && sections.length > 1) {
   }
 
   sectionNav.hidden = false;
+
+  // Restore the fragment position if the newly visible index moved the heading.
+  const linkedHeading = [...sections].find((heading) => '#' + encodeURIComponent(heading.id) === location.hash);
+  linkedHeading?.scrollIntoView();
 }
 
 const viewer = document.querySelector('#project-image-viewer');

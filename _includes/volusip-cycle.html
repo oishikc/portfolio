@@ -1,6 +1,20 @@
 <style>
   .volusip-cycle { margin: 1.75rem 0; }
-  .volusip-cycle label { margin-left: .35rem; cursor: pointer; }
+  .volusip-cycle legend { font-size: 1rem; font-weight: 600; }
+  .volusip-cycle label {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    margin: 0 .25rem .25rem 0;
+    padding: .35rem .7rem;
+    border: 1px solid #7998a3;
+    border-radius: .45rem;
+    background: #fff;
+    color: #203b45;
+    cursor: pointer;
+  }
+  .volusip-cycle input:checked + label { background: #203b45; color: #fff; }
+  .volusip-cycle input:focus-visible + label { outline: 3px solid #2083a6; outline-offset: 2px; }
   .volusip-cycle .cycle-diagram {
     position: relative;
     width: min(100%, 26rem);
@@ -56,6 +70,12 @@
     transform: rotate(-39deg);
     opacity: 0;
   }
+  #volusip-tip:checked ~ .cycle-diagram .bucket { transform: rotate(68deg); }
+  #volusip-tip:checked ~ .cycle-diagram .outflow { opacity: 1; }
+  #volusip-tip:checked ~ .cycle-diagram .inflow,
+  #volusip-tip:checked ~ .cycle-diagram .water,
+  #volusip-reset:checked ~ .cycle-diagram .water { opacity: 0; }
+
   @media (prefers-reduced-motion: no-preference) {
     #play-volusip:checked ~ .cycle-diagram .bucket { animation: volusip-tip 4s infinite; }
     #play-volusip:checked ~ .cycle-diagram .water { animation: volusip-fill 4s infinite; }
@@ -79,19 +99,28 @@
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .volusip-cycle input, .volusip-cycle label { display: none; }
+    #play-volusip, label[for="play-volusip"] { display: none; }
   }
 </style>
 <figure class="volusip-cycle">
-  <input type="checkbox" id="play-volusip" aria-controls="volusip-cycle-diagram">
-  <label for="play-volusip">Animate the tipping bucket</label>
-  <div class="cycle-diagram" id="volusip-cycle-diagram" aria-hidden="true">
-    <span class="inlet">Reservoir inlet</span>
-    <span class="inflow"></span>
-    <div class="bucket"><div class="water"></div></div>
-    <span class="pivot"></span>
-    <span class="outflow"></span>
-    <span class="spout">To the spout</span>
-  </div>
+  <fieldset>
+    <legend>Explore the tipping bucket</legend>
+    <input type="radio" class="visually-hidden" name="volusip-stage" id="volusip-fill" checked>
+    <label for="volusip-fill">Fill</label>
+    <input type="radio" class="visually-hidden" name="volusip-stage" id="volusip-tip">
+    <label for="volusip-tip">Tip</label>
+    <input type="radio" class="visually-hidden" name="volusip-stage" id="volusip-reset">
+    <label for="volusip-reset">Reset</label>
+    <input type="radio" class="visually-hidden" name="volusip-stage" id="play-volusip">
+    <label for="play-volusip">Play cycle</label>
+    <div class="cycle-diagram" id="volusip-cycle-diagram" aria-hidden="true">
+      <span class="inlet">Reservoir inlet</span>
+      <span class="inflow"></span>
+      <div class="bucket"><div class="water"></div></div>
+      <span class="pivot"></span>
+      <span class="outflow"></span>
+      <span class="spout">To the spout</span>
+    </div>
+  </fieldset>
   <figcaption class="small">Concept illustration of the fill, tip, and reset cycle. The bucket rotates around the dark pivot. The animation uses illustrative timing.</figcaption>
 </figure>

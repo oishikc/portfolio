@@ -4,7 +4,7 @@
 {%- assign year = p.path | split: "/" | last | slice: 0, 4 -%}
 {%- assign yearnum = year | plus: 0 -%}
 <a class="project-card{% if include.lead %} project-card-lead{% endif %}" href="{{ p.url | relative_url }}" aria-labelledby="{{ card_id }}">
-  <div class="card-media">
+  <div class="card-media{% if p.image_fit == "contain" %} card-media-contained{% endif %}">
     <img src="{{ p.image | relative_url }}" alt="" {% if include.lead %}fetchpriority="high"{% else %}loading="lazy"{% endif %}{% if p.image_position %} style="object-position: {{ p.image_position | escape }}"{% endif %}>
   </div>
   <div class="card-copy">

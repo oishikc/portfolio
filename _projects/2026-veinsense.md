@@ -8,6 +8,7 @@ technologies:
   - Embedded systems
   - Bench testing
 image: /assets/images/veinsense/catheter-cad.jpg
+image_fit: contain
 imagealt: "Catheter CAD model showing the central fluid channel and four circumferential electrode seats"
 role: "I helped fabricate the four-electrode catheter prototype, troubleshoot the bioimpedance signal chain, and characterize PVA tissue phantoms for Cornell’s Biomedical Device Project Team."
 key_result: "Measured baseline impedance under no-flow conditions in two PVA tissue phantom formulations."

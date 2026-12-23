@@ -26,18 +26,18 @@ layout: default
     {% endif %}
   </div>
 
-  {% if page.image %}
-    <figure class="project-cover">
-      <a href="{{ page.image | relative_url }}" class="project-cover-link">
-        <img class="project-hero" src="{{ page.image | relative_url }}" alt="{{ page.imagealt | escape }}"{% if page.hero_image_position %} style="object-position: {{ page.hero_image_position | escape }}"{% endif %}>
-      </a>
-    </figure>
-  {% endif %}
-
   <nav class="project-jump" aria-label="On this page" hidden>
     <p>On this page</p>
     <ul></ul>
   </nav>
+
+  {% if page.image %}
+    <figure class="project-cover">
+      <a href="{{ page.image | relative_url }}" class="project-cover-link">
+        <img class="project-hero{% if page.image_fit == "contain" %} project-hero-contained{% endif %}" src="{{ page.image | relative_url }}" alt="{{ page.imagealt | escape }}"{% if page.hero_image_position %} style="object-position: {{ page.hero_image_position | escape }}"{% endif %}>
+      </a>
+    </figure>
+  {% endif %}
 
   <div class="project-body">
     {{ content }}

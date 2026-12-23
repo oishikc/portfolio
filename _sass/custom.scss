@@ -231,14 +231,17 @@ main {
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "intro portrait" "links portrait";
   align-items: center;
-  gap: clamp(1rem, 4vw, 3rem);
+  gap: $s-4 clamp(1rem, 4vw, 3rem);
   padding: clamp(1.25rem, 4.3vw, 3.25rem);
   border: 1px solid $line;
   border-radius: 1.25rem;
   background: linear-gradient(115deg, $surface 42%, mix($accent, $surface, 7%));
   margin-bottom: $s-5;
 }
+
+.hero-text { grid-area: intro; }
 
 .hero h1 {
   font-size: clamp(2rem, 5.2vw, 4.45rem);
@@ -250,14 +253,18 @@ main {
 .hero .lede { margin: $s-2 0 0; }
 
 .hero-links {
+  grid-area: links;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: .5rem 1rem;
-  margin-top: $s-4;
 }
 
 .hero-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: .25rem;
+  min-height: 2.75rem;
   font-size: .9375rem;
   font-weight: 600;
   text-underline-offset: .24em;
@@ -277,6 +284,7 @@ main {
 .hero-links .hero-primary:hover { background: mix($accent, $ink, 80%); }
 
 .hero-portrait {
+  grid-area: portrait;
   width: clamp(5rem, 16vw, 11rem);
   aspect-ratio: 1;
   border: .32rem solid $surface;
@@ -348,7 +356,11 @@ main {
   transition: transform .25s ease;
 }
 
-.project-card:hover .card-media img { transform: scale(1.035); }
+.card-media-contained img { object-fit: contain; }
+
+@media (hover: hover) {
+  .project-card:hover .card-media:not(.card-media-contained) img { transform: scale(1.035); }
+}
 
 .card-copy {
   display: flex;
@@ -458,10 +470,17 @@ main {
   background: $surface;
 }
 
+.project-hero-contained {
+  object-fit: contain;
+  background: mix($line, $surface, 40%);
+}
+
 .project-jump {
-  border-block: 1px solid $line;
-  margin: 0 0 $s-4;
-  padding: .85rem 0;
+  width: min(54rem, 92vw);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: $s-4;
 }
 
 .project-jump p { font-size: .9rem; font-weight: 700; margin-bottom: .45rem; }
@@ -469,14 +488,25 @@ main {
 .project-jump ul {
   display: flex;
   flex-wrap: wrap;
-  gap: .3rem 1rem;
+  gap: .4rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .project-jump li { font-size: .875rem; }
-.project-jump a { text-underline-offset: .22em; }
+.project-jump a {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .4rem .75rem;
+  border: 1px solid $line;
+  border-radius: .5rem;
+  background: $surface;
+  text-underline-offset: .22em;
+}
+
+.project-jump a:hover { border-color: $accent; }
 
 .figure-media-link {
   position: relative;
@@ -495,8 +525,8 @@ main {
   right: .55rem;
   display: grid;
   place-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: 2.75rem;
+  height: 2.75rem;
   border: 1px solid $line;
   border-radius: .5rem;
   background: $surface;
@@ -542,6 +572,7 @@ body:has(.image-viewer[open]) { overflow: hidden; }
 .image-close {
   border: 1px solid $line;
   border-radius: .45rem;
+  min-height: 2.75rem;
   padding: .28rem .65rem;
   background: $surface;
   color: $ink;
@@ -628,17 +659,17 @@ body:has(.image-viewer[open]) { overflow: hidden; }
 
 @media (max-width: 576px) {
   main { padding-top: $s-4; }
-  .hero { gap: .75rem; padding: 1rem; }
+  .hero { grid-template-areas: "intro portrait" "links links"; gap: .75rem; padding: 1rem; }
   .hero h1 { font-size: clamp(1.75rem, 7.2vw, 2.35rem); }
   .hero .lede { font-size: 1rem; }
-  .hero-links { gap: .45rem .75rem; margin-top: $s-3; }
+  .hero-links { gap: .25rem .65rem; }
   .hero-links a { font-size: .875rem; }
   .hero-links .hero-primary { padding: .45rem .65rem; }
   .hero-portrait { width: clamp(3.25rem, 16vw, 5rem); align-self: start; }
   .project-gallery, .home-gallery, .project-card-lead, .project-highlights { grid-template-columns: minmax(0, 1fr); }
   .project-card-lead .card-media {
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 2 / 1;
     border-radius: .88rem .88rem 0 0;
   }
   .project-highlights > div + div { border-left: 0; border-top: 1px solid $line; }
