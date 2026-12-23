@@ -1,6 +1,19 @@
 ---
 layout: home
 title: Home
+about_photos:
+  - file: dartmouth-poster.jpg
+    alt: "Oishik next to a research poster with diagrams and plots of bottlebrush hydrogels."
+    caption: "Dartmouth hydrogel research poster"
+  - file: volunteering.jpg
+    alt: "Oishik giving a thumbs-up beside crates of produce at a food distribution event."
+    caption: "Volunteering at a food distribution"
+  - file: research-talk.jpg
+    alt: "Oishik speaking into a microphone in front of a projected polymer diagram."
+    caption: "Presenting my hydrogel research"
+  - file: dance-performance.jpg
+    alt: "Dancers mid-kick on a stage under red lights."
+    caption: "Performing onstage"
 ---
 
 ## About me

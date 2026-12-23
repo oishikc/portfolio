@@ -41,7 +41,10 @@ layout: default
 
 {% assign about = content | strip %}
 {% if about != "" %}
-<section class="home-about" aria-labelledby="about-me">
-  {{ content }}
+<section class="home-about{% if page.about_photos.size > 0 %} home-about-with-photos{% endif %}" aria-labelledby="about-me">
+  <div class="home-about-copy">{{ content }}</div>
+  {% if page.about_photos.size > 0 %}
+    {% include about-photos.html photos=page.about_photos %}
+  {% endif %}
 </section>
 {% endif %}

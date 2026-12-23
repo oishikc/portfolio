@@ -1,0 +1,18 @@
+<div class="carousel slide about-photos" role="region" aria-roledescription="carousel" aria-label="About me photos">
+  <div class="about-photo-controls" hidden>
+    <button type="button" class="about-photo-toggle">Pause</button>
+    <span class="about-photo-count" aria-hidden="true">1 / {{ include.photos.size }}</span>
+    <button type="button" class="about-photo-previous" aria-label="Previous photo"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+    <button type="button" class="about-photo-next" aria-label="Next photo"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+  </div>
+  <div class="carousel-inner" aria-live="off">
+    {% for photo in include.photos %}
+      {% assign photo_path = photo.file | prepend: "/assets/images/about/" %}
+      <figure class="carousel-item{% if forloop.first %} active{% endif %}" role="group" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ include.photos.size }}">
+        <img src="{{ photo_path | relative_url }}" alt="{{ photo.alt | escape }}" width="1080" height="810" loading="lazy" decoding="async">
+        <figcaption>{{ photo.caption | escape }}</figcaption>
+      </figure>
+    {% endfor %}
+  </div>
+</div>
+<script src="{{ '/assets/js/about-photos.js' | relative_url }}" defer></script>
