@@ -2,19 +2,19 @@
 layout: home
 title: Home
 about_photos:
-  - file: dartmouth-poster-presentation.jpg
+  - file: dartmouth-poster-presentation.webp
     alt: "Oishik next to a research poster with diagrams and plots of bottlebrush hydrogels."
-  - file: dartmouth-group.jpg
+  - file: dartmouth-group.webp
     alt: "A group wearing conference lanyards poses outdoors in front of a wooded hillside."
-  - file: volunteering.jpg
+  - file: volunteering.webp
     alt: "Oishik giving a thumbs-up beside crates of produce at a food distribution event."
-  - file: research-talk.jpg
+  - file: research-talk.webp
     alt: "Oishik speaking into a microphone in front of a projected polymer diagram."
-  - file: commencement.jpg
+  - file: commencement.webp
     alt: "Oishik in a blue cap and gown holding his diploma onstage at commencement."
-  - file: team-photo.jpg
+  - file: team-photo.webp
     alt: "A group in matching blue jerseys poses beneath string lights."
-  - file: dance-performance.jpg
+  - file: dance-performance.webp
     alt: "Dancers mid-kick on a stage under red lights."
 ---
 
